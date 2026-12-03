@@ -21,7 +21,7 @@ const SLACK_CHANNEL_ID = "C0AUU85MMTP"; // #portal_signups
 const SHEETS_ID = "1OhOP8Cr1lR0xDFqvt3NmOb5wrdUCmIVgkke-MqMlKdg";
 const GHL_LOCATION_ID = "X3wPZkYJBsP9at86EkcU";
 const BLAND_API_KEY = "org_0ca6fb21ed983389d4677569433f2d9b546873e085c9b6237bdd0405e3ffe8c340e053ee70b34dcdd16069";
-const ZACH_PHONE = "+12089128555";
+const ZACH_PHONE = "+12082542452";
 const ZACH_GHL_CONTACT_ID = "f6HcrwjJQN0GWf0Il0Ob";
 
 async function callTool<T>(role: string, args: Record<string, unknown> = {}): Promise<T> {
