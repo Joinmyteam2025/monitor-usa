@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { COMPANY } from "../../convex/company";
 import { Link } from "react-router-dom";
 import { ArrowRight, Shield, Zap, Users, Award, Target, Heart } from "lucide-react";
 
@@ -97,7 +98,7 @@ export default function AboutPage() {
         {/* CTA */}
         <div className="text-center rounded-2xl border border-white/10 p-10" style={{ background: `linear-gradient(135deg, ${ACCENT}10, ${ACCENT}05)` }}>
           <h2 className="text-2xl md:text-3xl font-bold mb-3">Ready to Get Started?</h2>
-          <p className="text-gray-400 mb-8 max-w-xl mx-auto text-lg">Join thousands of members already building their future with MonitorUSA.</p>
+          <p className="text-gray-400 mb-8 max-w-xl mx-auto text-lg">{COMPANY.street}, {COMPANY.city}, {COMPANY.region} {COMPANY.postalCode} · {COMPANY.phoneDisplay}</p>
           <Link to="/signup" className="inline-flex items-center gap-2 px-10 py-4 rounded-xl text-white font-bold text-lg transition-all hover:scale-[1.02]" style={{ backgroundColor: ACCENT, boxShadow: `0 4px 20px ${ACCENT}44` }}>
             Get Started Free <ArrowRight className="w-5 h-5" />
           </Link>

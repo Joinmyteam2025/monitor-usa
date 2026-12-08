@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { COMPANY } from "../../convex/company";
 
 export function LegalFooter() {
   return (
@@ -22,6 +23,9 @@ export function LegalFooter() {
           FAQ
         </Link>
       </div>
+      <p className="text-[10px] text-muted-foreground/40 mt-3">
+        {COMPANY.legalName} · {COMPANY.street}, {COMPANY.city}, {COMPANY.region} {COMPANY.postalCode} · {COMPANY.phoneDisplay}
+      </p>
       <p className="text-[10px] text-muted-foreground/30 mt-3">
         © {new Date().getFullYear()} MonitorUSA.ai — All rights reserved
       </p>

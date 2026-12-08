@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { LegalFooter } from "@/components/LegalFooter";
+import { COMPANY } from "../../convex/company";
 export default function TermsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
@@ -18,12 +19,14 @@ export default function TermsPage() {
         </ul>
         <h2 className="text-lg font-bold text-foreground mt-6">Intellectual Property</h2>
         <p className="text-sm">All content, features, and functionality of MonitorUSA.ai are owned by Garner Financial Partners LLC and are protected by copyright, trademark, and other intellectual property laws.</p>
-        <h2 className="text-lg font-bold text-foreground mt-6">Disclaimer</h2>
-        <p className="text-sm">The information provided through MonitorUSA.ai is for educational and informational purposes only. It does not constitute financial, legal, tax, or investment advice. Consult qualified professionals before making financial decisions.</p>
+        <h2 className="text-lg font-bold text-foreground mt-6">Monitoring</h2>
+        <p className="text-sm">MonitorUSA.ai provides alarm monitoring services through licensed central monitoring stations when an active agreement and compatible equipment are in place. This website is the customer portal. Emergency response times depend on local authorities and are not guaranteed. The portal does not itself place 911 calls.</p>
+        <h2 id="billing" className="text-lg font-bold text-foreground mt-6">Subscriptions and cancellation</h2>
+        <p className="text-sm">Subscriptions can be canceled anytime and stop renewing at the end of the current billing period. No refund is promised.</p>
         <h2 className="text-lg font-bold text-foreground mt-6">Limitation of Liability</h2>
         <p className="text-sm">To the fullest extent permitted by law, Garner Financial Partners LLC shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of this service.</p>
         <h2 className="text-lg font-bold text-foreground mt-6">Contact</h2>
-        <p className="text-sm">Garner Financial Partners LLC<br/>Email: support@garnerfinancialpartners.com</p>
+        <p className="text-sm">{COMPANY.legalName}<br/>{COMPANY.street}<br/>{COMPANY.city}, {COMPANY.region} {COMPANY.postalCode}<br/>{COMPANY.phoneDisplay}<br/>Email: {COMPANY.supportEmail}</p>
       </div>
       <LegalFooter />
     </div>

@@ -1,6 +1,7 @@
 import TermsPage from "@/pages/TermsPage";
 import PrivacyPage from "@/pages/PrivacyPage";
-import { Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { Outlet, Route, Routes } from "react-router-dom";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicLandingPage } from "@/pages/PublicLandingPage";
 import { OfferPage } from "@/pages/OfferPage";
@@ -37,7 +38,7 @@ export function PublicAppRoutes() {
         <Route path="/blog/:slug" element={<ArticlePage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/about-us" element={<PublicAboutPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

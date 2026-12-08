@@ -1,11 +1,12 @@
-import { useQuery, useMutation } from "convex/react";
+import { useAction, useQuery, useMutation } from "convex/react";
+import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { toast } from "sonner";
 import { api } from "../../convex/_generated/api";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import {
-  Shield,
   ShieldCheck,
   ShieldAlert,
-  Camera,
   Bell,
   AlertTriangle,
   CheckCircle2,
@@ -84,6 +85,22 @@ export function DashboardPage() {
   const activeAlerts = useQuery(api.alerts.listActive) ?? [];
   const updateStatus = useMutation(api.properties.updateStatus);
   const resolveAlert = useMutation(api.alerts.resolve);
+  const finalizeCheckout = useAction(api.stripeCheckout.finalizeCheckout);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const checkoutStarted = useRef(false);
+  useEffect(() => {
+    const sessionId = searchParams.get("session_id");
+    if (!sessionId || checkoutStarted.current) return;
+    checkoutStarted.current = true;
+    void finalizeCheckout({ sessionId })
+      .then(() => toast.success("Payment received. Your plan is active."))
+      .catch((error: unknown) => {
+        toast.error(error instanceof Error ? error.message : "Could not confirm checkout");
+      })
+      .finally(() => {
+        setSearchParams({}, { replace: true });
+      });
+  }, [finalizeCheckout, searchParams, setSearchParams]);
   // const acknowledgeAlert = useMutation(api.alerts.acknowledge);
 
   const onlineDevices = devices.filter(d => d.status === "online").length;
@@ -103,14 +120,20 @@ export function DashboardPage() {
             <p className="text-sm mt-1" style={{ color: BRAND.gray }}>
               {activeAlerts.length > 0
                 ? <span className="flex items-center gap-2"><AlertTriangle className="size-4" style={{ color: BRAND.red }} /> {activeAlerts.length} active alert{activeAlerts.length > 1 ? "s" : ""}</span>
-                : <span className="flex items-center gap-2"><CheckCircle2 className="size-4" style={{ color: BRAND.green }} /> All systems normal</span>
+                : devices.length === 0
+                  ? <span>No devices connected yet</span>
+                  : onlineDevices === 0
+                    ? <span>All registered devices are offline</span>
+                    : <span className="flex items-center gap-2"><CheckCircle2 className="size-4" style={{ color: BRAND.green }} /> No active alerts</span>
               }
             </p>
           </div>
+          {onlineDevices > 0 && (
           <div className="flex items-center gap-2">
             <div className="size-2 rounded-full animate-pulse" style={{ background: BRAND.green }} />
-            <span className="text-sm font-medium" style={{ color: BRAND.green }}>AI Monitoring Active</span>
+            <span className="text-sm font-medium" style={{ color: BRAND.green }}>{onlineDevices} device{onlineDevices === 1 ? "" : "s"} online</span>
           </div>
+          )}
         </div>
 
         {isEmpty ? (
@@ -121,15 +144,18 @@ export function DashboardPage() {
             </div>
             <h2 className="text-2xl font-bold text-white mb-3">Welcome to MonitorUSA.ai</h2>
             <p className="text-lg mb-6 max-w-md mx-auto" style={{ color: BRAND.gray }}>
-              Your AI-powered security system is ready. Add your first property to get started.
+              Add a property, then register devices and emergency contacts. Devices stay offline until a monitoring connection reports in.
             </p>
-            <p className="text-sm mb-8" style={{ color: BRAND.gray }}>
-              Our AI agents will begin monitoring your home 24/7 as soon as you connect your first device.
-            </p>
-            <div className="inline-flex items-center gap-6 text-sm" style={{ color: BRAND.gray }}>
-              <span className="flex items-center gap-2"><Shield className="size-4" style={{ color: BRAND.cyan }} /> Add your property</span>
-              <span className="flex items-center gap-2"><Camera className="size-4" style={{ color: BRAND.cyan }} /> Connect devices</span>
-              <span className="flex items-center gap-2"><Bot className="size-4" style={{ color: BRAND.cyan }} /> AI starts watching</span>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Button asChild style={{ background: BRAND.cyan, color: BRAND.navy }}>
+                <Link to="/properties">Add a property</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/devices">Register a device</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/contacts">Add contacts</Link>
+              </Button>
             </div>
           </div>
         ) : (

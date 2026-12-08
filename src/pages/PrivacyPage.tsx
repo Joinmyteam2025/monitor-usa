@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { LegalFooter } from "@/components/LegalFooter";
+import { COMPANY } from "../../convex/company";
 export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
@@ -24,9 +25,9 @@ export default function PrivacyPage() {
         <h2 className="text-lg font-bold text-foreground mt-6">Data Security</h2>
         <p className="text-sm">We implement industry-standard security measures including encryption, secure servers, and regular audits to protect your data.</p>
         <h2 className="text-lg font-bold text-foreground mt-6">Your Rights</h2>
-        <p className="text-sm">You may request access to, correction of, or deletion of your personal data at any time by contacting us at support@garnerfinancialpartners.com.</p>
+        <p className="text-sm">You may request access to, correction of, or deletion of your personal data at any time by contacting us at {COMPANY.supportEmail}.</p>
         <h2 className="text-lg font-bold text-foreground mt-6">Contact</h2>
-        <p className="text-sm">Garner Financial Partners LLC<br/>Email: support@garnerfinancialpartners.com</p>
+        <p className="text-sm">{COMPANY.legalName}<br/>{COMPANY.street}<br/>{COMPANY.city}, {COMPANY.region} {COMPANY.postalCode}<br/>{COMPANY.phoneDisplay}<br/>Email: {COMPANY.supportEmail}</p>
       </div>
       <LegalFooter />
     </div>

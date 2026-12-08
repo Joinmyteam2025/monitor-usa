@@ -1,3 +1,4 @@
+import { useQuery } from "convex/react";
 import {
   LayoutDashboard,
   Home,
@@ -7,9 +8,11 @@ import {
   Bot,
   Settings,
   Shield,
+  ShieldCheck,
   Newspaper,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { api } from "../../convex/_generated/api";
 import {
   Sidebar,
   SidebarContent,
@@ -37,6 +40,10 @@ const navItems = [
 
 export function AppSidebar() {
   const location = useLocation();
+  const user = useQuery(api.auth.currentUser);
+  const items = user?.role === "admin"
+    ? [...navItems, { title: "Admin", url: "/admin", icon: ShieldCheck }]
+    : navItems;
 
   return (
     <Sidebar className="border-r border-white/5" style={{ background: BRAND.navyLight }}>
@@ -56,7 +63,7 @@ export function AppSidebar() {
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navItems.map((item) => {
+              {items.map((item) => {
                 const active = location.pathname === item.url || location.pathname.startsWith(item.url + "/");
                 return (
                   <SidebarMenuItem key={item.title}>

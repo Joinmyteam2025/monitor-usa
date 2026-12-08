@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useTheme } from "@/contexts/ThemeContext";
-import { getEmailPasswordSignInAvailable } from "@/lib/viktor-spaces-access/config";
+import { BillingPanel } from "@/components/BillingPanel";
 import { api } from "../../convex/_generated/api";
 
 export function SettingsPage() {
@@ -29,8 +29,6 @@ export function SettingsPage() {
   const { signIn, signOut } = useAuthActions();
   const deleteAccount = useMutation(api.users.deleteAccount);
   const navigate = useNavigate();
-  const emailPasswordAvailable = getEmailPasswordSignInAvailable();
-
   const [changePasswordOpen, setChangePasswordOpen] = useState(false);
   const [deleteAccountOpen, setDeleteAccountOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -103,7 +101,7 @@ export function SettingsPage() {
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
           Settings
         </h1>
-        <p className="text-muted-foreground mt-1">Page subtitle goes here</p>
+        <p className="text-muted-foreground mt-1">Account, billing, and appearance</p>
       </div>
 
       <Card className="overflow-hidden">
@@ -148,7 +146,7 @@ export function SettingsPage() {
                     Dark mode
                   </Label>
                   <p className="text-sm text-muted-foreground">
-                    Toggle description goes here
+                    Use a dark or light appearance for this browser
                   </p>
                 </div>
               </div>
@@ -174,7 +172,6 @@ export function SettingsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-1">
-          {emailPasswordAvailable && (
             <button
               onClick={() => setChangePasswordOpen(true)}
               className="w-full flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-muted/50 text-left"
@@ -187,7 +184,19 @@ export function SettingsPage() {
               </div>
               <ChevronRight className="size-4 text-muted-foreground" />
             </button>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              void signOut().then(() => navigate("/"));
+            }}
+            className="w-full flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-muted/50 text-left"
+          >
+            <div>
+              <p className="font-medium text-sm">Sign out</p>
+              <p className="text-sm text-muted-foreground">End this session on this device</p>
+            </div>
+            <ChevronRight className="size-4 text-muted-foreground" />
+          </button>
           <button
             onClick={() => setDeleteAccountOpen(true)}
             className="w-full flex items-center justify-between rounded-lg border border-destructive/20 p-4 transition-colors hover:bg-destructive/5 text-left"
@@ -205,8 +214,16 @@ export function SettingsPage() {
         </CardContent>
       </Card>
 
-      {emailPasswordAvailable && (
-        <Dialog open={changePasswordOpen} onOpenChange={setChangePasswordOpen}>
+      <Card>
+        <CardHeader className="pb-4">
+          <CardTitle className="text-base">Billing</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <BillingPanel />
+        </CardContent>
+      </Card>
+
+      <Dialog open={changePasswordOpen} onOpenChange={setChangePasswordOpen}>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Change Password</DialogTitle>
@@ -301,7 +318,6 @@ export function SettingsPage() {
             )}
           </DialogContent>
         </Dialog>
-      )}
 
       <Dialog open={deleteAccountOpen} onOpenChange={setDeleteAccountOpen}>
         <DialogContent>

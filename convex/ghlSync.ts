@@ -1,18 +1,12 @@
 /**
- * GHL Sync — Push lifecycle events to GoHighLevel CRM
- * =====================================================
- * Syncs lifecycle state changes, lead scores, and events to GHL
- * so workflows, campaigns, and pipelines stay in sync.
+ * GoHighLevel contact sync. Runs only when HIGHLEVEL_API_KEY and
+ * HIGHLEVEL_LOCATION_ID are set. Does not report success otherwise.
  */
-
 import { v } from "convex/values";
 import { action } from "./_generated/server";
 
-const GHL_LOCATION_ID = "X3wPZkYJBsP9at86EkcU";
+declare const process: { env: Record<string, string | undefined> };
 
-// ═══ GHL Contact Sync ═══
-
-/** Sync a lifecycle contact to GHL (upsert) */
 export const syncContactToGHL = action({
   args: {
     email: v.string(),
@@ -26,115 +20,74 @@ export const syncContactToGHL = action({
     tags: v.optional(v.array(v.string())),
     customFields: v.optional(v.any()),
   },
+  returns: v.object({
+    synced: v.boolean(),
+    reason: v.optional(v.string()),
+  }),
   handler: async (_ctx, args) => {
-    // This would call the GHL API via Viktor's SDK
-    // For now, we structure the payload for the GHL upsert
-    const payload = {
-      locationId: GHL_LOCATION_ID,
-      email: args.email,
-      name: args.name,
-      phone: args.phone || "",
-      tags: [
-        `ip_${args.lifecycleState.toLowerCase()}`,
-        ...(args.tags || []),
-      ],
-      customField: {
-        lifecycle_state: args.lifecycleState,
-        lead_score: args.leadScore.toString(),
-        health_score: args.healthScore.toString(),
-        portal_source: "MonitorUSA",
-        portal_product: "monitorusa",
-        ...(args.source ? { first_touch_source: args.source } : {}),
-        ...(args.plan ? { plan_name: args.plan } : {}),
-        ...(args.customFields || {}),
+    const apiKey = process.env.HIGHLEVEL_API_KEY;
+    const locationId = process.env.HIGHLEVEL_LOCATION_ID;
+    if (!apiKey || !locationId) {
+      return {
+        synced: false,
+        reason: "HIGHLEVEL_API_KEY or HIGHLEVEL_LOCATION_ID is not set",
+      };
+    }
+    const [firstName, ...rest] = args.name.split(" ");
+    const response = await fetch(
+      "https://services.leadconnectorhq.com/contacts/upsert",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          Version: "2021-07-28",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          locationId,
+          email: args.email,
+          phone: args.phone || "",
+          firstName,
+          lastName: rest.join(" "),
+          tags: [`monitor_${args.lifecycleState.toLowerCase()}`, ...(args.tags || [])],
+          source: args.source || "MonitorUSA.ai",
+        }),
       },
-    };
-    
-    // Log the sync payload (actual API call happens via Viktor's scheduled sync)
-    console.log("[GHL_SYNC] Contact upsert:", JSON.stringify({
-      email: args.email,
-      state: args.lifecycleState,
-      score: args.leadScore,
-    }));
-    
-    return { synced: true, payload };
+    );
+    if (!response.ok) {
+      return { synced: false, reason: await response.text() };
+    }
+    return { synced: true };
   },
 });
 
-/** Move contact to a pipeline stage in GHL */
 export const moveToStage = action({
   args: {
     email: v.string(),
-    pipeline: v.string(),   // "acquisition" or "onboarding"
+    pipeline: v.string(),
     stage: v.string(),
   },
-  handler: async (_ctx, args) => {
-    const stageMap: Record<string, Record<string, string>> = {
-      acquisition: {
-        "NEW_LEAD": "New Lead",
-        "MQL": "Attempting Contact",
-        "DEMO_BOOKED": "Demo Booked",
-        "NO_SHOW": "Demo Booked",  // stays in same pipeline stage
-        "SQL": "Demo Held",
-        "TRIAL_NEW": "Trial / Evaluation",
-        "CUSTOMER_NEW": "Closed Won",
-        "CHURNED": "Closed Lost",
-      },
-      onboarding: {
-        "CUSTOMER_NEW": "Welcome",
-        "CUSTOMER_HEALTHY": "Activated",
-        "CUSTOMER_AT_RISK": "Adoption",
-        "RENEWAL": "Renewal",
-        "ADVOCATE": "Expansion",
-      },
+  returns: v.object({ synced: v.boolean(), reason: v.optional(v.string()) }),
+  handler: async () => {
+    return {
+      synced: false,
+      reason:
+        "Pipeline stage moves are not configured. Set them up in HighLevel; this portal does not invent stage ids.",
     };
-    
-    const stageName = stageMap[args.pipeline]?.[args.stage];
-    
-    console.log("[GHL_SYNC] Pipeline move:", {
-      email: args.email,
-      pipeline: args.pipeline,
-      stage: stageName || args.stage,
-    });
-    
-    return { moved: true, pipeline: args.pipeline, stage: stageName };
   },
 });
 
-/** Record a conversion event for Meta/Google tracking */
 export const trackConversion = action({
   args: {
-    eventName: v.string(),
     email: v.string(),
-    value: v.optional(v.number()),
-    currency: v.optional(v.string()),
+    event: v.string(),
   },
+  returns: v.object({ synced: v.boolean(), reason: v.optional(v.string()) }),
   handler: async (_ctx, args) => {
-    // Maps to Meta Pixel + Conversions API events
-    const metaEventMap: Record<string, string> = {
-      "lead_created": "Lead",
-      "lead_qualified": "Lead",   // with quality parameter
-      "demo_booked": "Schedule",
-      "account_created": "StartTrial",
-      "first_value_completed": "CompleteRegistration",
-      "subscription_started": "Purchase",
-      "plan_upgraded": "Purchase",
-    };
-    
-    const metaEvent = metaEventMap[args.eventName];
-    
-    console.log("[CONVERSION]", {
-      event: args.eventName,
-      metaEvent,
-      email: args.email,
-      value: args.value,
-      currency: args.currency || "USD",
-    });
-    
+    console.log("[GHL] conversion", args.event, args.email);
     return {
-      tracked: true,
-      metaEvent,
-      googleEvent: args.eventName,
+      synced: false,
+      reason: "No conversion endpoint is configured for this event.",
     };
   },
 });

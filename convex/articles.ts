@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { query, mutation } from "./_generated/server";
+import { requireAdmin } from "./guards";
 
 // ── Public Queries ──────────────────────────────────────────
 
@@ -269,6 +270,7 @@ export const create = mutation({
     heroImageAlt: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     const existing = await ctx.db
       .query("articles")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -311,6 +313,7 @@ export const createBatch = mutation({
     ),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     const results = [];
     for (const article of args.articles) {
       const existing = await ctx.db
@@ -335,6 +338,7 @@ export const createBatch = mutation({
 export const deleteById = mutation({
   args: { id: v.id("articles") },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     await ctx.db.delete(args.id);
     return { success: true };
   },
@@ -343,6 +347,7 @@ export const deleteById = mutation({
 export const deleteAll = mutation({
   args: {},
   handler: async (ctx) => {
+    await requireAdmin(ctx);
     const articles = await ctx.db.query("articles").collect();
     for (const article of articles) { await ctx.db.delete(article._id); }
     const likes = await ctx.db.query("articleLikes").collect();

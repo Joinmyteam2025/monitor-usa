@@ -4,6 +4,32 @@ import { v } from "convex/values";
 
 const schema = defineSchema({
   ...authTables,
+  users: defineTable({
+    name: v.optional(v.string()),
+    image: v.optional(v.string()),
+    email: v.optional(v.string()),
+    emailVerificationTime: v.optional(v.number()),
+    phone: v.optional(v.string()),
+    phoneVerificationTime: v.optional(v.number()),
+    isAnonymous: v.optional(v.boolean()),
+    role: v.optional(v.union(v.literal("admin"), v.literal("user"))),
+  })
+    .index("email", ["email"])
+    .index("phone", ["phone"])
+    .index("by_role", ["role"]),
+
+  emailDeliveries: defineTable({
+    to: v.string(),
+    subject: v.string(),
+    kind: v.string(),
+    status: v.union(v.literal("sent"), v.literal("failed"), v.literal("skipped")),
+    provider: v.optional(v.string()),
+    error: v.optional(v.string()),
+    ref: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_created", ["createdAt"])
+    .index("by_ref", ["ref"]),
 
   // SEO Blog articles (auto-generated daily by content engine)
 
@@ -53,6 +79,7 @@ const schema = defineSchema({
     enrolledAt: v.number(),
     lastStepAt: v.optional(v.number()),
     exitReason: v.optional(v.string()),
+    templateVars: v.optional(v.string()),
   })
     .index("by_email", ["contactEmail"])
     .index("by_sequence", ["sequenceName", "status"]),

@@ -6,6 +6,7 @@ import {
   Bot, Camera, Lock, Cpu,
   Flame, Phone, AlertTriangle, Smartphone, Wifi, Home,
 } from "lucide-react";
+import { PLANS, STARTING_PRICE_LABEL } from "../../convex/plans";
 import { useOfferTracking } from "../hooks/useOfferTracking";
 import { useUnmute, UnmuteButton, VslEnhancementStyles } from "../components/VslEnhancements";
 
@@ -26,40 +27,22 @@ const BRAND = {
 
 const OUTCOMES = [
   "How AI monitors your home 24/7 with zero hold times and instant dispatch",
-  "Why AI-powered threat verification eliminates 50%+ of false alarms",
+  "How the portal records alerts you can acknowledge or resolve",
   "How smart home automation integrates with security for total control",
   "Why our AI Messenger™ contacts your emergency contacts instantly",
   "How video verification gives first responders real-time intel",
   "Why MonitorUSA.ai costs less than traditional monitoring — with better tech",
 ];
 
-const TRUST_STATS = [
-  { value: "24/7", label: "AI Monitoring" },
-  { value: "50", label: "% Fewer False Alarms" },
-  { value: "3", label: "Seconds Avg Response" },
-  { value: "100", label: "% Month-to-Month" },
-];
-
 const VALUE_STACK = [
-  { icon: Shield, name: "24/7 AI Professional Monitoring", value: "$29.99/mo" },
-  { icon: Bot, name: "AI Messenger™ — False Alarm Reduction", value: "$14.99/mo" },
-  { icon: Camera, name: "Video Verification & Smart Cameras", value: "$19.99/mo" },
-  { icon: Phone, name: "Instant Emergency Dispatch", value: "$9.99/mo" },
-  { icon: Home, name: "Full Smart Home Automation", value: "$14.99/mo" },
-  { icon: Smartphone, name: "Client Portal & Mobile Dashboard", value: "$9.99/mo" },
-  { icon: Wifi, name: "Cellular Backup — Never Go Offline", value: "$7.99/mo" },
-  { icon: Lock, name: "Intrusion, Fire, CO, Flood Protection", value: "$19.99/mo" },
-];
-
-const SOCIAL_PROOF_ENTRIES = [
-  { name: "Robert Torres", initials: "RT", action: "just activated AI monitoring", location: "Phoenix, AZ" },
-  { name: "Lisa Chang", initials: "LC", action: "just upgraded to Total Command", location: "Houston, TX" },
-  { name: "David Morales", initials: "DM", action: "just signed up for AI Protect", location: "Atlanta, GA" },
-  { name: "Jennifer Walsh", initials: "JW", action: "just connected 8 smart devices", location: "Miami, FL" },
-  { name: "Chris Patterson", initials: "CP", action: "just set up video verification", location: "Denver, CO" },
-  { name: "Ashley Grant", initials: "AG", action: "just activated her dashboard", location: "Dallas, TX" },
-  { name: "Kevin Nguyen", initials: "KN", action: "just enrolled in Smart Watch", location: "Las Vegas, NV" },
-  { name: "Brittany Lewis", initials: "BL", action: "just got her first AI alert", location: "San Diego, CA" },
+  { icon: Shield, name: "24/7 AI monitoring on AI Protect and Total Command" },
+  { icon: Bot, name: "In-app support assistant" },
+  { icon: Camera, name: "Device registration (no live video in this portal)" },
+  { icon: Phone, name: "Emergency contacts stored on the account" },
+  { icon: Home, name: "Property list with arm status" },
+  { icon: Smartphone, name: "Dashboard on monitorusa.ai" },
+  { icon: Wifi, name: "Cellular backup is part of AI Protect and Total Command" },
+  { icon: Lock, name: "Alert types include intrusion, fire, CO, and flood" },
 ];
 
 /* ─── Reusable animated components ─── */
@@ -81,69 +64,6 @@ function FadeInSection({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-function CountUpStat({ value, label, run }: { value: string; label: string; run: boolean }) {
-  const numMatch = value.match(/^(\d+)/);
-  const num = numMatch ? parseInt(numMatch[1]) : 0;
-  const suffix = numMatch ? value.slice(numMatch[1].length) : value;
-  const [display, setDisplay] = useState(0);
-  useEffect(() => {
-    if (!run || !num) return;
-    let frame = 0;
-    const frames = 40;
-    const step = () => { frame++; setDisplay(Math.min(Math.round((frame / frames) * num), num)); if (frame < frames) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }, [run, num]);
-  return (
-    <div className="text-center">
-      <div className="text-3xl md:text-4xl font-black" style={{ color: BRAND.cyan }}>{num ? `${display}${suffix}` : value}</div>
-      <div className="text-xs text-white/50 mt-1 font-medium uppercase tracking-wider">{label}</div>
-    </div>
-  );
-}
-
-function SocialProofToasts({ entries }: { entries: typeof SOCIAL_PROOF_ENTRIES }) {
-  const [show, setShow] = useState(false);
-  const [idx, setIdx] = useState(0);
-  useEffect(() => {
-    const interval = setInterval(() => { setIdx((p) => (p + 1) % entries.length); setShow(true); setTimeout(() => setShow(false), 4000); }, 8000);
-    const t = setTimeout(() => { setShow(true); setTimeout(() => setShow(false), 4000); }, 5000);
-    return () => { clearInterval(interval); clearTimeout(t); };
-  }, [entries.length]);
-  if (!show) return null;
-  const e = entries[idx];
-  return (
-    <div className="fixed bottom-6 left-6 z-50 animate-in slide-in-from-bottom-4 fade-in duration-500 max-w-xs">
-      <div className="bg-[#0B1B2B]/95 backdrop-blur-xl border border-white/10 rounded-xl p-4 shadow-2xl flex items-center gap-3">
-        <div className="size-10 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style={{ background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`, color: BRAND.navy }}>{e.initials}</div>
-        <div><p className="text-white text-sm font-medium">{e.name} {e.action}</p><p className="text-white/40 text-xs">{e.location} • just now</p></div>
-      </div>
-    </div>
-  );
-}
-
-function CountdownTimer() {
-  const [time, setTime] = useState({ h: 0, m: 0, s: 0 });
-  useEffect(() => {
-    const key = "musa_offer_timer";
-    let end = parseInt(localStorage.getItem(key) || "0");
-    if (!end || end < Date.now()) { end = Date.now() + 24 * 60 * 60 * 1000; localStorage.setItem(key, String(end)); }
-    const tick = () => { const d = Math.max(0, end - Date.now()); setTime({ h: Math.floor(d / 3600000), m: Math.floor((d % 3600000) / 60000), s: Math.floor((d % 60000) / 1000) }); };
-    tick();
-    const i = setInterval(tick, 1000);
-    return () => clearInterval(i);
-  }, []);
-  return (
-    <div className="flex items-center justify-center gap-2 my-6">
-      {[["h", time.h], ["m", time.m], ["s", time.s]].map(([l, v]) => (
-        <div key={l as string} className="flex flex-col items-center">
-          <div className="text-2xl md:text-3xl font-black tabular-nums px-3 py-2 rounded-lg" style={{ background: "rgba(0,212,255,0.1)", color: BRAND.cyan }}>{String(v).padStart(2, "0")}</div>
-          <span className="text-[10px] uppercase tracking-wider text-white/30 mt-1">{l === "h" ? "Hours" : l === "m" ? "Minutes" : "Seconds"}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /* ═══ MAIN COMPONENT ═══ */
 
 export function OfferPage() {
@@ -153,21 +73,11 @@ export function OfferPage() {
   const { trackCTA } = useOfferTracking(videoRef);
   const { isMuted, unmute } = useUnmute(videoRef);
   const [scrolledPast, setScrolledPast] = useState(false);
-  const [statsInView, setStatsInView] = useState(false);
-  const statsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = videoSectionRef.current;
     if (!el) return;
     const obs = new IntersectionObserver(([e]) => setScrolledPast(!e.isIntersecting), { threshold: 0 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const el = statsRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsInView(true); }, { threshold: 0.3 });
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
@@ -209,7 +119,7 @@ export function OfferPage() {
             <div className="flex justify-center mb-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium" style={{ background: `${BRAND.cyan}15`, border: `1px solid ${BRAND.cyan}30`, color: BRAND.cyan }}>
                 <span className="size-1.5 rounded-full animate-pulse" style={{ background: BRAND.cyan }} />
-                Limited Time Offer — Lock In Your Rate Today
+                Month-to-month plans. No countdown.
               </div>
             </div>
 
@@ -223,14 +133,6 @@ export function OfferPage() {
               Discover the AI-driven alarm monitoring system that responds in seconds — not minutes. Full home automation, smart maintenance management, and a private client portal. Traditional monitoring is obsolete.
             </p>
 
-            <div className="flex items-center justify-center gap-2 mb-8 text-white/40 text-xs">
-              <div className="flex -space-x-2">
-                {SOCIAL_PROOF_ENTRIES.slice(0, 4).map((e, i) => (
-                  <div key={i} className="size-6 rounded-full border-2 flex items-center justify-center text-[9px] font-bold" style={{ background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`, borderColor: BRAND.navy, color: BRAND.navy }}>{e.initials}</div>
-                ))}
-              </div>
-              <span>Hundreds of homes protected nationwide</span>
-            </div>
           </FadeInSection>
 
           <FadeInSection delay={200}>
@@ -256,15 +158,6 @@ export function OfferPage() {
               </p>
             </div>
           </FadeInSection>
-        </div>
-      </section>
-
-      {/* ═══ STATS BAR ═══ */}
-      <section className="border-y border-white/5" style={{ background: BRAND.navyDark }}>
-        <div ref={statsRef} className="max-w-4xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
-          {TRUST_STATS.map((s, i) => (
-            <CountUpStat key={i} value={s.value} label={s.label} run={statsInView} />
-          ))}
         </div>
       </section>
 
@@ -306,7 +199,7 @@ export function OfferPage() {
               { icon: AlertTriangle, title: "AI Messenger™", desc: "Instantly contacts your emergency contacts with situation details. No more generic robo-calls — AI delivers context-rich alerts.", tag: "ALERT" },
               { icon: Home, title: "Smart Home Automation", desc: "Lights, locks, thermostats, garage doors — all integrated into one dashboard. Automate routines and control everything remotely.", tag: "HOME" },
               { icon: Flame, title: "Multi-Threat Protection", desc: "Intrusion, fire, carbon monoxide, flood, freeze — every threat monitored 24/7 with AI-powered detection and instant dispatch.", tag: "PROTECT" },
-              { icon: Cpu, title: "Private Client Portal", desc: "Your personal dashboard at portal.monitorusa.ai — real-time system status, camera feeds, device management, maintenance alerts, and full smart home control.", tag: "PORTAL" },
+              { icon: Cpu, title: "Private Client Portal", desc: "Your dashboard on monitorusa.ai stores property status, registered devices, alerts, and contacts. It does not stream live camera video.", tag: "PORTAL" },
             ].map((item, i) => (
               <FadeInSection key={i} delay={i * 80}>
                 <div className="rounded-xl p-6 h-full hover:bg-white/[0.06] transition-colors" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)" }}>
@@ -332,7 +225,7 @@ export function OfferPage() {
             Everything Included With MonitorUSA.ai
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-10 text-sm">
-            Traditional providers charge separately for each feature. We bundle everything — AI monitoring, smart home, video verification, and your private portal — into one simple plan.
+            Feature lists follow the three published plans. Prices are only the monthly plan prices below.
           </p>
           <div className="grid gap-3 max-w-2xl mx-auto mb-8">
             {VALUE_STACK.map((item, i) => (
@@ -344,7 +237,7 @@ export function OfferPage() {
                     </div>
                     <span className="text-white/80 text-sm font-medium">{item.name}</span>
                   </div>
-                  <span className="text-white/40 text-sm line-through">{item.value}</span>
+                  <span className="sr-only">Included with a published plan</span>
                 </div>
               </FadeInSection>
             ))}
@@ -353,24 +246,20 @@ export function OfferPage() {
           {/* ═══ PRICING TIERS ═══ */}
           <FadeInSection delay={500}>
             <div className="grid md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-              {[
-                { name: "Smart Watch", price: "$14.99", desc: "Self-monitoring with smart alerts", features: ["Real-time push notifications", "AI threat detection", "Smart home automation", "Client portal access"], tag: "" },
-                { name: "AI Protect", price: "$24.99", desc: "24/7 AI agents monitoring for you", features: ["Everything in Smart Watch", "24/7 AI pro monitoring", "Emergency dispatch", "AI Messenger™ alerts", "Cellular backup"], tag: "MOST POPULAR" },
-                { name: "Total Command", price: "$34.99", desc: "Complete AI security + video", features: ["Everything in AI Protect", "Video verification", "Air quality monitoring", "Priority dispatch", "Smart maintenance alerts"], tag: "BEST VALUE" },
-              ].map((plan, i) => (
+              {PLANS.map((plan, i) => (
                 <div key={i} className="rounded-xl p-6 relative" style={{
                   background: i === 1 ? `linear-gradient(135deg, ${BRAND.cyan}10, ${BRAND.electric}10)` : "rgba(255,255,255,0.03)",
                   border: i === 1 ? `2px solid ${BRAND.cyan}40` : "1px solid rgba(255,255,255,0.05)",
                 }}>
-                  {plan.tag && (
+                  {plan.badge && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style={{ background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`, color: BRAND.navy }}>
-                      {plan.tag}
+                      {plan.badge}
                     </div>
                   )}
                   <h3 className="text-white font-bold text-lg mb-1">{plan.name}</h3>
-                  <p className="text-white/40 text-xs mb-3">{plan.desc}</p>
+                  <p className="text-white/40 text-xs mb-3">{plan.description}</p>
                   <div className="flex items-baseline gap-1 mb-4">
-                    <span className="text-3xl font-black" style={{ color: BRAND.cyan }}>{plan.price}</span>
+                    <span className="text-3xl font-black" style={{ color: BRAND.cyan }}>{plan.priceLabel}</span>
                     <span className="text-white/40 text-sm">/mo</span>
                   </div>
                   <ul className="space-y-2 mb-5">
@@ -382,7 +271,7 @@ export function OfferPage() {
                     ))}
                   </ul>
                   <Link
-                    to="/signup"
+                    to={`/signup?plan=${plan.id}`}
                     className="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-bold transition-all duration-300 hover:scale-[1.02]"
                     style={i === 1 ? {
                       background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`,
@@ -419,16 +308,15 @@ export function OfferPage() {
                 Your Home Is Always Unprotected — Until Now
               </h2>
               <p className="text-white/60 max-w-xl mx-auto mb-4 text-base leading-relaxed">
-                Every second without AI monitoring is a second your family is vulnerable. Traditional alarm companies put you on hold. MonitorUSA.ai responds in 3 seconds with verified threat detection and instant dispatch.
+                MonitorUSA plans are month-to-month. This page does not publish a measured response time.
               </p>
 
-              <CountdownTimer />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto mb-8 text-left">
                 {[
                   "AI-powered 24/7 monitoring — no hold times",
                   "Video verification with real-time intel",
-                  "50%+ false alarm reduction with AI Messenger™",
+                  "Alert history in your account",
                   "Smart home automation & control",
                   "Private client portal & mobile dashboard",
                   "Month-to-month — no contracts ever",
@@ -449,7 +337,7 @@ export function OfferPage() {
                 <ArrowRight className="size-5" />
               </Link>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-5 text-white/40 text-xs">
-                <span className="flex items-center gap-1"><Shield className="size-3" /> Starting at $14.99/mo</span>
+                <span className="flex items-center gap-1"><Shield className="size-3" /> Starting at {STARTING_PRICE_LABEL}/mo</span>
                 <span className="hidden sm:inline">•</span>
                 <span className="flex items-center gap-1"><Clock className="size-3" /> Set up in under 15 minutes</span>
                 <span className="hidden sm:inline">•</span>
@@ -470,9 +358,9 @@ export function OfferPage() {
               { q: "\"Will it work with my existing alarm system?\"", a: "MonitorUSA.ai works with most existing alarm panels, cameras, and sensors. We support Ring, Nest, Arlo, SimpliSafe panels, Honeywell, DSC, and many more. If you're starting fresh, we'll recommend compatible devices for your setup." },
               { q: "\"Is there a long-term contract?\"", a: "No. All MonitorUSA.ai plans are month-to-month. Cancel or switch plans anytime from your dashboard. No cancellation fees, no hidden charges. We earn your business every month." },
               { q: "\"What happens when an alarm is triggered?\"", a: "AI instantly analyzes the signal and any available camera feeds. If the threat is verified, AI dispatches emergency services, contacts your emergency contacts with situation details, and sends you a real-time alert — all within seconds." },
-              { q: "\"Does MonitorUSA.ai dispatch police and fire?\"", a: "Yes. Our AI integrates directly with emergency dispatch systems. Verified alarms are prioritized with local 911 centers for faster response times. AI-verified calls also reduce false alarm fines — our AI Messenger™ technology has reduced false alarms by over 50%." },
-              { q: "\"What's the client portal?\"", a: "Your private dashboard at portal.monitorusa.ai gives you real-time system status, live camera feeds, device management, smart home controls, maintenance alerts, and complete activity history. Manage everything from your phone or computer." },
-              { q: "\"How much does it really cost compared to ADT or SimpliSafe?\"", a: "Our AI Protect plan ($24.99/mo) includes 24/7 professional-grade monitoring, emergency dispatch, and AI-powered threat verification — features that cost $34.99-$39.99/mo with traditional providers. You save $120-$180/year with better technology. And there's no installation fee or equipment markup." },
+              { q: "\"Does MonitorUSA.ai dispatch police and fire?\"", a: "The AI Protect and Total Command offers include emergency dispatch. This website does not place 911 calls. A dispatch provider is not connected in the portal yet." },
+              { q: "\"What's the client portal?\"", a: "Your account at monitorusa.ai. You can add properties, register devices, store emergency contacts, and review alerts. Live camera feeds are not available in this portal." },
+              { q: "\"How much does it cost?\"", a: `Smart Watch is ${PLANS[0].priceLabel}/mo, AI Protect is ${PLANS[1].priceLabel}/mo, and Total Command is ${PLANS[2].priceLabel}/mo. Plans are month-to-month. Competitor prices are not listed here.` },
             ].map((item, i) => (
               <FadeInSection key={i} delay={i * 60}>
                 <div className="rounded-xl p-5" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)" }}>
@@ -503,7 +391,7 @@ export function OfferPage() {
               Get AI Protection Today
               <ArrowRight className="size-5" />
             </Link>
-            <p className="text-white/30 text-xs mt-4">Starting at $14.99/mo • No contracts • Cancel anytime</p>
+            <p className="text-white/30 text-xs mt-4">Starting at {STARTING_PRICE_LABEL}/mo • No contracts • Cancel anytime</p>
           </div>
         </FadeInSection>
       </section>
@@ -522,18 +410,18 @@ export function OfferPage() {
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-3">Plans</h4>
               <ul className="space-y-2 text-sm text-white/40">
-                <li><span className="hover:text-cyan-400 transition-colors cursor-pointer">Smart Watch — $14.99/mo</span></li>
-                <li><span className="hover:text-cyan-400 transition-colors cursor-pointer">AI Protect — $24.99/mo</span></li>
-                <li><span className="hover:text-cyan-400 transition-colors cursor-pointer">Total Command — $34.99/mo</span></li>
+                {PLANS.map((plan) => (
+                  <li key={plan.id}><Link to="/#pricing" className="hover:text-cyan-400 transition-colors">{plan.name} — {plan.priceLabel}/mo</Link></li>
+                ))}
               </ul>
             </div>
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-3">Features</h4>
               <ul className="space-y-2 text-sm text-white/40">
-                <li><span className="hover:text-cyan-400 transition-colors cursor-pointer">AI Monitoring</span></li>
-                <li><span className="hover:text-cyan-400 transition-colors cursor-pointer">Smart Home</span></li>
-                <li><span className="hover:text-cyan-400 transition-colors cursor-pointer">Video Verification</span></li>
-                <li><span className="hover:text-cyan-400 transition-colors cursor-pointer">Client Portal</span></li>
+                <li><Link to="/#features" className="hover:text-cyan-400 transition-colors">AI Monitoring</Link></li>
+                <li><Link to="/#features" className="hover:text-cyan-400 transition-colors">Smart Home</Link></li>
+                <li><Link to="/#features" className="hover:text-cyan-400 transition-colors">Video Verification</Link></li>
+                <li><Link to="/login" className="hover:text-cyan-400 transition-colors">Client Portal</Link></li>
               </ul>
             </div>
             <div>
@@ -559,7 +447,7 @@ export function OfferPage() {
         <div className="fixed bottom-0 left-0 right-0 backdrop-blur-xl border-t py-3 px-4 z-50 animate-in slide-in-from-bottom-2 duration-300" style={{ background: `${BRAND.navy}f0`, borderColor: `${BRAND.cyan}20` }}>
           <div className="max-w-4xl mx-auto flex items-center justify-between">
             <p className="text-white/80 text-sm font-medium hidden sm:block">
-              🛡️ AI-powered home security starting at $14.99/mo — no contracts.
+              AI-powered home security starting at {STARTING_PRICE_LABEL}/mo — no contracts.
             </p>
             <Link
               to="/signup"
@@ -574,7 +462,6 @@ export function OfferPage() {
       )}
 
       {/* Social Proof Toasts */}
-      <SocialProofToasts entries={SOCIAL_PROOF_ENTRIES} />
     </div>
   );
 }
