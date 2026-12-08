@@ -1,5 +1,6 @@
 import { useConvexAuth } from "convex/react";
 import { Navigate, Outlet } from "react-router-dom";
+import { pathAfterAuth } from "@/lib/selectedPlan";
 import {
   Card,
   CardContent,
@@ -49,7 +50,7 @@ export function PublicOnlyRoute() {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={pathAfterAuth()} replace />;
   }
 
   return <Outlet />;

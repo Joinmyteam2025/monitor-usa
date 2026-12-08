@@ -153,6 +153,10 @@ function LandingPageView({
     setLoadingPlan(priceId);
     try {
       const result = await checkout({ priceId });
+      if (result?.skipped) {
+        toast.success("Admin accounts are not charged.");
+        return;
+      }
       if (result?.url) window.location.href = result.url;
     } catch (e: any) {
       toast.error(e.message || "Checkout failed");
@@ -209,7 +213,7 @@ function LandingPageView({
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Button size="lg" className="text-base h-13 px-8 rounded-xl font-semibold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all" asChild
                   style={{ background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`, color: BRAND.navy }}>
-                  <Link to="/signup">
+                  <Link to="/signup?plan=ai_protect">
                     Get Protected Now
                     <ArrowRight className="size-5 ml-1" />
                   </Link>
@@ -483,7 +487,7 @@ function LandingPageView({
                       style={plan.highlight
                         ? { background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`, color: BRAND.navy }
                         : { background: "rgba(255,255,255,0.08)", color: BRAND.white }}>
-                      <Link to="/signup">
+                      <Link to={`/signup?plan=${plan.id}`}>
                         {plan.cta}
                         <ArrowRight className="size-4 ml-1" />
                       </Link>
@@ -529,7 +533,7 @@ function LandingPageView({
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button size="lg" className="text-base h-13 px-8 rounded-xl font-semibold shadow-lg shadow-cyan-500/25" asChild
                 style={{ background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`, color: BRAND.navy }}>
-                <Link to="/signup">
+                <Link to="/signup?plan=ai_protect">
                   Get Protected Now — {STARTING_PRICE_LABEL}/mo
                   <ArrowRight className="size-5 ml-1" />
                 </Link>

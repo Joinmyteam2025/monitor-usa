@@ -27,6 +27,7 @@ import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ResetPasswordPage } from "@/pages/ResetPasswordPage";
 import { VerifyEmailPage } from "@/pages/VerifyEmailPage";
 import { AdminPage } from "@/pages/AdminPage";
+import { CheckoutPage } from "@/pages/CheckoutPage";
 import { BlogPage } from "@/pages/BlogPage";
 import { ArticlePage } from "@/pages/ArticlePage";
 
@@ -53,6 +54,7 @@ export function AuthenticatedRoutes() {
       <Route path={OAUTH_CALLBACK_PATH} element={<ViktorOAuthCallbackPage />} />
 
       <Route element={<ProtectedRoute />}>
+        <Route path="/checkout" element={<CheckoutPage />} />
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/properties" element={<PropertiesPage />} />

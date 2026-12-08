@@ -2,6 +2,7 @@ import { useAuthActions } from "@convex-dev/auth/react";
 import { Loader2, Shield } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { pathAfterAuth } from "@/lib/selectedPlan";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,7 +26,7 @@ export function VerifyEmailPage() {
     formData.set("code", code);
     formData.set("flow", "email-verification");
     signIn("password", formData)
-      .then(() => navigate("/dashboard"))
+      .then(() => navigate(pathAfterAuth()))
       .catch(() => {
         setError("That verification link is invalid or expired. Enter the code from the email.");
         setLoading(false);
@@ -58,7 +59,7 @@ export function VerifyEmailPage() {
             formData.set("flow", "email-verification");
             try {
               await signIn("password", formData);
-              navigate("/dashboard");
+              navigate(pathAfterAuth());
             } catch {
               setError("Invalid or expired code.");
               setLoading(false);

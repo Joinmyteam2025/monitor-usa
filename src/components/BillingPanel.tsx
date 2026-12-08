@@ -43,6 +43,10 @@ export function BillingPanel() {
                 setBusy(plan.id);
                 try {
                   const result = await checkout({ priceId: plan.stripePriceId });
+                  if (result.skipped) {
+                    toast.success("Admin accounts are not charged.");
+                    return;
+                  }
                   if (result.url) window.location.href = result.url;
                 } catch (error) {
                   toast.error(error instanceof Error ? error.message : "Checkout failed");

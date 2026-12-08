@@ -5,6 +5,7 @@ import { action, internalAction } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { COMPANY, siteUrl } from "./company";
 import { sendTransactionalEmail, textToHtml } from "./emailDelivery";
+import { isAdminEmail } from "./adminAllowlist";
 import { formatCents, planById, planByStripePriceId } from "./plans";
 
 declare const process: { env: Record<string, string | undefined> };
@@ -56,12 +57,18 @@ async function stripeGet(path: string): Promise<Record<string, unknown>> {
 
 export const createCheckoutSession = action({
   args: { priceId: v.string() },
-  returns: v.object({ url: v.string() }),
+  returns: v.object({
+    url: v.union(v.string(), v.null()),
+    skipped: v.boolean(),
+  }),
   handler: async (ctx, { priceId }) => {
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new Error("Sign in before checkout.");
     const profile = await ctx.runQuery(internal.admin.userEmail, { userId });
     if (!profile?.email) throw new Error("Your account has no email.");
+    if (isAdminEmail(profile.email)) {
+      return { url: null, skipped: true };
+    }
     const plan = planByStripePriceId(priceId);
     if (!plan) throw new Error("Unknown price.");
 
@@ -86,7 +93,7 @@ export const createCheckoutSession = action({
     const body = await stripeForm("checkout/sessions", params);
     const url = body.url;
     if (typeof url !== "string" || !url) throw new Error("Stripe did not return a checkout URL");
-    return { url };
+    return { url, skipped: false };
   },
 });
 
