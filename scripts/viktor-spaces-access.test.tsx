@@ -167,12 +167,12 @@ describe("Viktor Spaces auth template contract", () => {
     expect(convexAuthProviderRenderCount).toBe(0);
   });
 
-  test("missing access mode env fails loudly", () => {
-    expect(() =>
+  test("missing access mode env defaults to authenticated email login", () => {
+    expect(
       getViktorSpaceAccessMode({
         VITE_VIKTOR_SPACES_SPACE_ID: "space_stable_123",
       }),
-    ).toThrow("Missing required Viktor Spaces env var");
+    ).toBe("authenticated");
   });
 
   test("invalid and legacy access modes fail loudly", () => {

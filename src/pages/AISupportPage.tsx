@@ -45,7 +45,7 @@ export function AISupportPage() {
             AI Support
           </h1>
           <p className="text-sm mt-2" style={{ color: BRAND.gray }}>
-            Your AI security assistant is here 24/7. Ask about your system, alerts, devices, or home security tips.
+            In-app assistant with saved answers about arming, alerts, devices, and contacts. It does not dispatch emergency services.
           </p>
         </div>
 

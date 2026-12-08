@@ -8,6 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Link } from "react-router-dom";
+import { PLANS } from "../../convex/plans";
 
 const BRAND = {
   navy: "#0B1B2B", navyLight: "#0F2A42", navyDark: "#060F1A",
@@ -125,14 +126,16 @@ export function PropertiesPage() {
                     <label className="text-sm font-medium text-white/70 mb-1 block">Plan</label>
                     <select value={form.plan} onChange={(e) => setForm({ ...form, plan: e.target.value as typeof form.plan })}
                       className="w-full px-3 py-3 rounded-lg bg-white/5 border border-white/10 text-white outline-none focus:border-[#00D4FF]">
-                      <option value="smart_watch">Smart Watch — $14.99/mo</option>
-                      <option value="ai_protect">AI Protect — $24.99/mo</option>
-                      <option value="total_command">Total Command — $34.99/mo</option>
+                      {PLANS.map((plan) => (
+                        <option key={plan.id} value={plan.id}>
+                          {plan.name} — {plan.priceLabel}/mo
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
                 <Button onClick={handleAdd} className="w-full py-3 font-semibold text-base mt-2" style={{ background: BRAND.cyan, color: BRAND.navy }}>
-                  <Shield className="size-4 mr-2" /> Add & Start Monitoring
+                  <Shield className="size-4 mr-2" /> Save property
                 </Button>
               </div>
             </div>
@@ -145,7 +148,7 @@ export function PropertiesPage() {
             <Home className="size-16 mx-auto mb-4" style={{ color: BRAND.cyan }} />
             <h2 className="text-2xl font-bold text-white mb-3">No Properties Yet</h2>
             <p style={{ color: BRAND.gray }} className="mb-6 max-w-md mx-auto">
-              Add your first property to start 24/7 AI-powered monitoring. Our AI agents begin watching the moment you connect.
+              Save a property to keep its address, plan, and status on your account. Monitoring equipment is not connected from this form.
             </p>
             <Button onClick={() => setShowAdd(true)} className="gap-2 font-semibold" style={{ background: BRAND.cyan, color: BRAND.navy }}>
               <Plus className="size-4" /> Add Your First Property

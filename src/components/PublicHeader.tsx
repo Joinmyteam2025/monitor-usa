@@ -1,4 +1,5 @@
-import { Shield } from "lucide-react";
+import { Menu, Shield } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useConvexAuth } from "convex/react";
@@ -6,6 +7,7 @@ import { getEmailPasswordSignInAvailable } from "@/lib/viktor-spaces-access/conf
 
 export function PublicHeader() {
   const authAvailable = getEmailPasswordSignInAvailable();
+  const [open, setOpen] = useState(false);
   const convexAuth = (() => {
     try { return useConvexAuth(); } catch { return { isAuthenticated: false, isLoading: true }; }
   })();
@@ -19,11 +21,20 @@ export function PublicHeader() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
-          <a href="#pricing" className="text-sm text-slate-300 hover:text-white transition-colors">Plans</a>
-          <span className="text-sm text-slate-300 hover:text-white transition-colors cursor-pointer">Features</span>
-          <span className="text-sm text-slate-300 hover:text-white transition-colors cursor-pointer">FAQ</span>
+          <Link to="/#pricing" className="text-sm text-slate-300 hover:text-white transition-colors">Plans</Link>
+          <Link to="/#features" className="text-sm text-slate-300 hover:text-white transition-colors">Features</Link>
+          <Link to="/faq" className="text-sm text-slate-300 hover:text-white transition-colors">FAQ</Link>
           <Link to="/blog" className="text-sm text-slate-300 hover:text-white transition-colors">Blog</Link>
+          <Link to="/about-us" className="text-sm text-slate-300 hover:text-white transition-colors">About</Link>
         </nav>
+        <button
+          type="button"
+          className="md:hidden text-slate-300"
+          aria-label="Open menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <Menu className="size-5" />
+        </button>
 
         <div className="flex items-center gap-3">
           {authAvailable && !convexAuth.isAuthenticated && (
@@ -45,6 +56,16 @@ export function PublicHeader() {
           )}
         </div>
       </div>
+      {open && (
+        <div className="md:hidden border-t border-white/10 px-4 py-3 flex flex-col gap-3">
+          <Link to="/#pricing" onClick={() => setOpen(false)} className="text-sm text-slate-300">Plans</Link>
+          <Link to="/#features" onClick={() => setOpen(false)} className="text-sm text-slate-300">Features</Link>
+          <Link to="/faq" onClick={() => setOpen(false)} className="text-sm text-slate-300">FAQ</Link>
+          <Link to="/blog" onClick={() => setOpen(false)} className="text-sm text-slate-300">Blog</Link>
+          <Link to="/about-us" onClick={() => setOpen(false)} className="text-sm text-slate-300">About</Link>
+          <Link to="/offer" onClick={() => setOpen(false)} className="text-sm text-slate-300">Offer</Link>
+        </div>
+      )}
     </header>
   );
 }

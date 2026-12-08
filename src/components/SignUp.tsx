@@ -69,6 +69,17 @@ export function SignUp() {
               />
             </div>
             <div className="space-y-2">
+              <Label htmlFor="phone">Mobile phone (optional, for SMS)</Label>
+              <Input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="208-254-2452"
+                autoComplete="tel"
+                className="h-11"
+              />
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"

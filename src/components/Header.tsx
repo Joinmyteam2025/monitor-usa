@@ -26,11 +26,6 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 mr-3">
-            <div className="size-2 rounded-full animate-pulse bg-green-500" />
-            <span className="text-xs text-green-400 font-medium hidden sm:inline">AI Active</span>
-          </div>
-
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="text-slate-400 hover:text-white hover:bg-white/5">

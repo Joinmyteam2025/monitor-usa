@@ -39,8 +39,7 @@ export const add = mutation({
     return await ctx.db.insert("devices", {
       ...args,
       userId,
-      status: "online",
-      batteryLevel: 100,
+      status: "offline",
       lastPing: Date.now(),
       createdAt: Date.now(),
     });

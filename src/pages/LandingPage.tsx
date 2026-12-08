@@ -1,5 +1,7 @@
 import { useConvexAuth, useAction } from "convex/react";
 import { api } from "../../convex/_generated/api";
+import { PLANS, STARTING_PRICE_LABEL } from "../../convex/plans";
+import { COMPANY } from "../../convex/company";
 import { toast } from "sonner";
 import {
   ArrowRight,
@@ -42,83 +44,6 @@ const BRAND = {
   amber: "#F59E0B",
 };
 
-/* ─── Pricing ─── */
-const PLANS = [
-  {
-    name: "Smart Watch",
-    price: "$14.99",
-    period: "/mo",
-    description: "Self-monitor with AI-powered alerts & app control",
-    badge: null,
-    features: [
-      "MonitorUSA AI App (iOS & Android)",
-      "Real-time push notifications",
-      "Camera & doorbell live feeds",
-      "AI motion detection & alerts",
-      "30-day event history",
-      "Arm/disarm remotely",
-      "Object detection (person, vehicle, package)",
-      "No long-term contract",
-    ],
-    excluded: [
-      "24/7 AI Pro Monitoring",
-      "Emergency dispatch",
-      "Smart home automation",
-    ],
-    cta: "Start Smart Watch",
-    highlight: false,
-    priceId: "price_1Tte0vDal1LtHX1Vfcl42U9K",
-  },
-  {
-    name: "AI Protect",
-    price: "$24.99",
-    period: "/mo",
-    description: "24/7 AI agents monitoring & dispatching for you",
-    badge: "MOST POPULAR",
-    features: [
-      "Everything in Smart Watch, plus:",
-      "24/7 AI Pro Monitoring",
-      "AI-powered emergency dispatch",
-      "Intrusion, fire, CO, flood monitoring",
-      "AI Messenger™ — false alarm reduction",
-      "Cellular backup connection",
-      "Emergency contact notifications",
-      "AI chat & voice support 24/7",
-      "No long-term contract",
-    ],
-    excluded: [
-      "Video verification",
-      "Smart home automation",
-    ],
-    cta: "Start AI Protect",
-    highlight: true,
-    priceId: "price_1Tte0vDal1LtHX1V13waLHxt",
-  },
-  {
-    name: "Total Command",
-    price: "$34.99",
-    period: "/mo",
-    description: "Complete AI security with smart home & video verification",
-    badge: "BEST VALUE",
-    features: [
-      "Everything in AI Protect, plus:",
-      "AI video verification",
-      "24/7 live camera view",
-      "Intelligent AI threat analysis",
-      "Smart home automation",
-      "Device control & scenes",
-      "Air quality monitoring",
-      "Priority AI response",
-      "Predictive threat analysis",
-      "No long-term contract",
-    ],
-    excluded: [],
-    cta: "Start Total Command",
-    highlight: false,
-    priceId: "price_1Tte0wDal1LtHX1ViIQuxxTT",
-  },
-];
-
 const FEATURES = [
   {
     icon: Eye,
@@ -141,7 +66,7 @@ const FEATURES = [
   {
     icon: Droplets,
     title: "Flood & Water Detection",
-    description: "Sensors detect water leaks and flooding early. AI alerts you instantly so you can prevent thousands in water damage.",
+    description: "Sensors detect water leaks and flooding early. AI alerts you so you can respond before the damage spreads.",
     color: BRAND.electric,
   },
   {
@@ -177,11 +102,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "Can the AI really call the police?",
-    a: "Yes. Our AI integrates directly with emergency dispatch systems. Verified alarms are prioritized with local 911 centers for faster response times. AI-verified calls also reduce false alarm fines — our AI Messenger™ technology has reduced false alarms by over 50%.",
+    a: "The AI Protect and Total Command plans are sold with emergency dispatch. This portal stores your contacts and alerts. It does not place 911 calls by itself. TODO: the owner still needs to connect a dispatch provider before that part of the plan is live.",
   },
   {
     q: "How much can I save vs. ADT?",
-    a: "Our AI Protect plan ($24.99/mo) includes 24/7 professional-grade monitoring, emergency dispatch, and AI-powered threat verification — features that cost $34.99-$39.99/mo with traditional providers. You save $120-$180/year with better technology.",
+    a: "AI Protect is $24.99/mo and Total Command is $34.99/mo. Smart Watch is $14.99/mo. All three are month-to-month. Competitor price comparisons are not published here.",
   },
   {
     q: "What if I lose internet connection?",
@@ -357,7 +282,7 @@ function LandingPageView({
                 step: "02",
                 icon: Cpu,
                 title: "AI Assesses",
-                desc: "Advanced algorithms verify the threat, reducing false alarms by 50%+. The AI determines severity and the appropriate emergency response.",
+                desc: "The portal records the alert so you can acknowledge or resolve it. A measured false-alarm rate is not published.",
                 color: BRAND.amber,
               },
               {
@@ -385,7 +310,7 @@ function LandingPageView({
       </section>
 
       {/* ═══ FEATURES ═══ */}
-      <section className="py-20 md:py-28 border-t border-white/5" style={{ background: BRAND.navy }}>
+      <section id="features" className="py-20 md:py-28 border-t border-white/5 scroll-mt-20" style={{ background: BRAND.navy }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-sm font-semibold tracking-widest uppercase mb-3" style={{ color: BRAND.cyan }}>
@@ -471,7 +396,7 @@ function LandingPageView({
                   "AI agents never miss an alert",
                   "Instant response — zero hold time",
                   "Emergency dispatch in seconds",
-                  "50%+ false alarm reduction",
+                  "Alert history you can acknowledge or resolve",
                   "No contracts — cancel anytime",
                   "Starting at $14.99/month",
                   "24/7 AI chat & voice support",
@@ -522,7 +447,7 @@ function LandingPageView({
                   <h3 className="text-xl font-bold text-white mb-1">{plan.name}</h3>
                   <p className="text-sm mb-4" style={{ color: BRAND.gray }}>{plan.description}</p>
                   <div className="flex items-end gap-1">
-                    <span className="text-4xl font-bold" style={{ color: plan.highlight ? BRAND.cyan : BRAND.white }}>{plan.price}</span>
+                    <span className="text-4xl font-bold" style={{ color: plan.highlight ? BRAND.cyan : BRAND.white }}>{plan.priceLabel}</span>
                     <span className="text-lg mb-1" style={{ color: BRAND.gray }}>{plan.period}</span>
                   </div>
                 </div>
@@ -548,10 +473,10 @@ function LandingPageView({
                       style={plan.highlight
                         ? { background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`, color: BRAND.navy }
                         : { background: "rgba(255,255,255,0.08)", color: BRAND.white }}
-                      onClick={() => handleCheckout(plan.priceId)}
+                      onClick={() => handleCheckout(plan.stripePriceId)}
                       disabled={!!loadingPlan}>
-                      {loadingPlan === plan.priceId ? "Loading..." : plan.cta}
-                      {loadingPlan !== plan.priceId && <ArrowRight className="size-4 ml-1" />}
+                      {loadingPlan === plan.stripePriceId ? "Loading..." : plan.cta}
+                      {loadingPlan !== plan.stripePriceId && <ArrowRight className="size-4 ml-1" />}
                     </Button>
                   ) : (
                     <Button size="lg" className="w-full rounded-xl font-semibold h-12" asChild
@@ -572,7 +497,7 @@ function LandingPageView({
       </section>
 
       {/* ═══ FAQ ═══ */}
-      <section className="py-20 md:py-28 border-t border-white/5" style={{ background: BRAND.navyLight }}>
+      <section id="faq" className="py-20 md:py-28 border-t border-white/5 scroll-mt-20" style={{ background: BRAND.navyLight }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="text-sm font-semibold tracking-widest uppercase mb-3" style={{ color: BRAND.cyan }}>FAQ</p>
@@ -598,14 +523,14 @@ function LandingPageView({
             Ready to let AI protect your home?
           </h2>
           <p className="text-lg mb-8 max-w-xl mx-auto" style={{ color: BRAND.gray }}>
-            Join thousands of homeowners who trust MonitorUSA.ai. Set up takes 10 minutes. No contracts, no hidden fees.
+            Set up the portal, then choose a month-to-month plan. No long-term contract.
           </p>
           {showAuthActions && (
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button size="lg" className="text-base h-13 px-8 rounded-xl font-semibold shadow-lg shadow-cyan-500/25" asChild
                 style={{ background: `linear-gradient(135deg, ${BRAND.cyan}, ${BRAND.electric})`, color: BRAND.navy }}>
                 <Link to="/signup">
-                  Get Protected Now — $14.99/mo
+                  Get Protected Now — {STARTING_PRICE_LABEL}/mo
                   <ArrowRight className="size-5 ml-1" />
                 </Link>
               </Button>
@@ -615,6 +540,7 @@ function LandingPageView({
             <span className="flex items-center gap-1.5"><Check className="size-4" style={{ color: BRAND.green }} /> No contracts</span>
             <span className="flex items-center gap-1.5"><Check className="size-4" style={{ color: BRAND.green }} /> Cancel anytime</span>
             <span className="flex items-center gap-1.5"><Check className="size-4" style={{ color: BRAND.green }} /> 30-day money-back guarantee</span>
+            <Link to="/terms#guarantee" className="text-xs underline" style={{ color: BRAND.gray }}>TODO: guarantee terms are not published</Link>
           </div>
         </div>
       </section>
@@ -627,8 +553,12 @@ function LandingPageView({
               <Shield className="size-5" style={{ color: BRAND.cyan }} />
               <span className="font-bold text-white">MonitorUSA<span style={{ color: BRAND.cyan }}>.ai</span></span>
             </div>
-            <p className="text-sm" style={{ color: BRAND.grayDark }}>
-              © {new Date().getFullYear()} MonitorUSA.ai — AI-Powered Home Security Monitoring. All rights reserved.
+            <p className="text-sm text-center md:text-right" style={{ color: BRAND.grayDark }}>
+              © {new Date().getFullYear()} MonitorUSA.ai — {COMPANY.legalName}<br />
+              {COMPANY.street}, {COMPANY.city}, {COMPANY.region} {COMPANY.postalCode}<br />
+              <a href={`tel:${COMPANY.phoneTel}`} className="hover:text-white">{COMPANY.phoneDisplay}</a>
+              {" · "}
+              <a href={`mailto:${COMPANY.supportEmail}`} className="hover:text-white">{COMPANY.supportEmail}</a>
             </p>
           </div>
         </div>

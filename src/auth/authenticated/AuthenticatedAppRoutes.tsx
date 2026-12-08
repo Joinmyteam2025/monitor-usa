@@ -2,13 +2,12 @@ import TermsPage from "@/pages/TermsPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import FaqPage from "@/pages/FaqPage";
 import PublicAboutPage from "@/pages/PublicAboutPage";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { OAUTH_CALLBACK_PATH } from "@/auth/oauthReturn";
 import { AppLayout } from "@/components/AppLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { PublicLayout } from "@/components/PublicLayout";
 import { PublicOnlyRoute } from "@/components/PublicOnlyRoute";
-import { ViktorAutoSignIn } from "@/components/ViktorAutoSignIn";
 import { ViktorProductAuthProvider } from "@/lib/viktor-spaces-access/ViktorProductAuthProvider";
 import {
   AISupportPage,
@@ -24,6 +23,10 @@ import {
   SignupPage,
 } from "@/pages";
 import { ViktorOAuthCallbackPage } from "@/pages/ViktorOAuthCallbackPage";
+import { NotFoundPage } from "@/pages/NotFoundPage";
+import { ResetPasswordPage } from "@/pages/ResetPasswordPage";
+import { VerifyEmailPage } from "@/pages/VerifyEmailPage";
+import { AdminPage } from "@/pages/AdminPage";
 import { BlogPage } from "@/pages/BlogPage";
 import { ArticlePage } from "@/pages/ArticlePage";
 
@@ -37,6 +40,8 @@ export function AuthenticatedRoutes() {
 
       <Route element={<PublicLayout />}>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route element={<PublicOnlyRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
@@ -56,6 +61,7 @@ export function AuthenticatedRoutes() {
           <Route path="/contacts" element={<EmergencyContactsPage />} />
           <Route path="/support" element={<AISupportPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
         </Route>
       </Route>
       {/* SEO Blog */}
@@ -65,7 +71,7 @@ export function AuthenticatedRoutes() {
               <Route path="/about-us" element={<PublicAboutPage />} />
 
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
@@ -73,9 +79,6 @@ export function AuthenticatedRoutes() {
 export function AuthenticatedAppRoutes() {
   return (
     <ViktorProductAuthProvider enabled>
-      {/* Outside the routes so links carrying `viktor_sign_in=auto` work no
-          matter which page they land on. */}
-      <ViktorAutoSignIn />
       <AuthenticatedRoutes />
     </ViktorProductAuthProvider>
   );
