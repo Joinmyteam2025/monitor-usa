@@ -21,8 +21,8 @@ export default function TermsPage() {
         <p className="text-sm">All content, features, and functionality of MonitorUSA.ai are owned by Garner Financial Partners LLC and are protected by copyright, trademark, and other intellectual property laws.</p>
         <h2 className="text-lg font-bold text-foreground mt-6">Monitoring</h2>
         <p className="text-sm">MonitorUSA.ai provides alarm monitoring services through licensed central monitoring stations when an active agreement and compatible equipment are in place. This website is the customer portal. Emergency response times depend on local authorities and are not guaranteed. The portal does not itself place 911 calls.</p>
-        <h2 id="guarantee" className="text-lg font-bold text-foreground mt-6">30-day money-back guarantee</h2>
-        <p className="text-sm">TODO: The marketing pages mention a 30-day money-back guarantee. The owner has not supplied the terms (what qualifies, how to request a refund, or any exceptions). This section is a flag, not those terms.</p>
+        <h2 id="billing" className="text-lg font-bold text-foreground mt-6">Subscriptions and cancellation</h2>
+        <p className="text-sm">Subscriptions can be canceled anytime and stop renewing at the end of the current billing period. No refund is promised.</p>
         <h2 className="text-lg font-bold text-foreground mt-6">Limitation of Liability</h2>
         <p className="text-sm">To the fullest extent permitted by law, Garner Financial Partners LLC shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of this service.</p>
         <h2 className="text-lg font-bold text-foreground mt-6">Contact</h2>

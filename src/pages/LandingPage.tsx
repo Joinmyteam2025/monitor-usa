@@ -539,8 +539,6 @@ function LandingPageView({
           <div className="flex flex-wrap items-center justify-center gap-6 mt-8 text-sm" style={{ color: BRAND.gray }}>
             <span className="flex items-center gap-1.5"><Check className="size-4" style={{ color: BRAND.green }} /> No contracts</span>
             <span className="flex items-center gap-1.5"><Check className="size-4" style={{ color: BRAND.green }} /> Cancel anytime</span>
-            <span className="flex items-center gap-1.5"><Check className="size-4" style={{ color: BRAND.green }} /> 30-day money-back guarantee</span>
-            <Link to="/terms#guarantee" className="text-xs underline" style={{ color: BRAND.gray }}>TODO: guarantee terms are not published</Link>
           </div>
         </div>
       </section>

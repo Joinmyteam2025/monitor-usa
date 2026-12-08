@@ -21,7 +21,7 @@ const QUESTIONS = [
   },
   {
     q: "Is there a long-term contract?",
-    a: "No. The published plans are month-to-month. You can cancel from Settings. Cancellation tells Stripe to stop renewing when a Stripe subscription id is on the account.",
+    a: "No. The published plans are month-to-month. You can cancel from Settings anytime. Cancellation stops renewal at the end of the current billing period. No refund is promised.",
   },
   {
     q: "Does this website dispatch police or fire?",
@@ -30,10 +30,6 @@ const QUESTIONS = [
   {
     q: "Can I see live camera video here?",
     a: "Not yet. You can register a camera, but this portal does not stream video. New devices are saved as offline.",
-  },
-  {
-    q: "Is there a money-back guarantee?",
-    a: "The marketing site mentions a 30-day money-back guarantee. The terms for that guarantee are not published. See the Terms page.",
   },
   {
     q: "How do I reset my password?",
