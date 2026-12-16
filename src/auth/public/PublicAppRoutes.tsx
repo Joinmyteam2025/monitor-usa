@@ -8,6 +8,7 @@ import { OfferPage } from "@/pages/OfferPage";
 import { BlogPage } from "@/pages/BlogPage";
 import { ArticlePage } from "@/pages/ArticlePage";
 import FaqPage from "@/pages/FaqPage";
+import ContactPage from "@/pages/ContactPage";
 import PublicAboutPage from "@/pages/PublicAboutPage";
 
 
@@ -38,6 +39,7 @@ export function PublicAppRoutes() {
         <Route path="/blog/:slug" element={<ArticlePage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/about-us" element={<PublicAboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

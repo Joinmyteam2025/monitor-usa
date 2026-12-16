@@ -5,8 +5,10 @@ import { toast } from "sonner";
 import { api } from "../../convex/_generated/api";
 import { planById } from "../../convex/plans";
 import { clearRememberedPlan, rememberedPlan } from "@/lib/selectedPlan";
+import { useNoIndex } from "@/seo/PageMeta";
 
 export function CheckoutPage() {
+  useNoIndex();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const checkout = useAction(api.stripeCheckout.createCheckoutSession);

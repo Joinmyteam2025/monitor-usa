@@ -1,9 +1,17 @@
 // @ts-nocheck
 import { LegalFooter } from "@/components/LegalFooter";
+import { PageMeta } from "@/seo/PageMeta";
+import { INDEX_ROBOTS, PAGES } from "@/seo/site";
 import { COMPANY } from "../../convex/company";
 export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
+      <PageMeta
+        title={PAGES.privacy.title}
+        description={PAGES.privacy.description}
+        path={PAGES.privacy.path}
+        robots={INDEX_ROBOTS}
+      />
       <h1 className="text-3xl font-serif font-bold text-foreground mb-6">Privacy Policy</h1>
       <div className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-muted-foreground">
         <p className="text-sm"><strong>Last Updated:</strong> July 2026</p>

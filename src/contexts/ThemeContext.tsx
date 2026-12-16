@@ -32,9 +32,13 @@ export function ThemeProvider({
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => {
     if (switchable) {
-      const stored = localStorage.getItem("theme");
-      if (stored === "light" || stored === "dark") {
-        return stored;
+      try {
+        const stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") {
+          return stored;
+        }
+      } catch {
+        // Storage is unavailable during prerender and in some iframes.
       }
     }
     return defaultTheme === "system" ? getSystemTheme() : defaultTheme;

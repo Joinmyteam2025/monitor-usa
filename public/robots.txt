@@ -1,46 +1,139 @@
-# robots.txt for monitorusa.ai
-# Allow ALL search engines and AI crawlers
+# robots.txt for https://monitorusa.ai
+# Public marketing pages are allowed. Account and app routes are disallowed.
 
 User-agent: *
 Allow: /
-Disallow: /checkout/
-Disallow: /settings
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /auth/
+Disallow: /checkout
 Disallow: /dashboard
-Disallow: /api/
+Disallow: /properties
+Disallow: /devices
+Disallow: /alerts
+Disallow: /contacts
+Disallow: /support
+Disallow: /settings
+Disallow: /admin
+Disallow: /app.html
+Disallow: /blog.html
 
-# Explicitly allow AI search crawlers
-User-agent: GPTBot
+User-agent: Googlebot
 Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: YouBot
-Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /auth/
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /properties
+Disallow: /devices
+Disallow: /alerts
+Disallow: /contacts
+Disallow: /support
+Disallow: /settings
+Disallow: /admin
+Disallow: /app.html
+Disallow: /blog.html
 
 User-agent: Bingbot
 Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /auth/
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /properties
+Disallow: /devices
+Disallow: /alerts
+Disallow: /contacts
+Disallow: /support
+Disallow: /settings
+Disallow: /admin
+Disallow: /app.html
+Disallow: /blog.html
 
-User-agent: meta-externalagent
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
 Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /auth/
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /properties
+Disallow: /devices
+Disallow: /alerts
+Disallow: /contacts
+Disallow: /support
+Disallow: /settings
+Disallow: /admin
+Disallow: /app.html
+Disallow: /blog.html
 
-# Sitemap
+User-agent: ClaudeBot
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /auth/
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /properties
+Disallow: /devices
+Disallow: /alerts
+Disallow: /contacts
+Disallow: /support
+Disallow: /settings
+Disallow: /admin
+Disallow: /app.html
+Disallow: /blog.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /auth/
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /properties
+Disallow: /devices
+Disallow: /alerts
+Disallow: /contacts
+Disallow: /support
+Disallow: /settings
+Disallow: /admin
+Disallow: /app.html
+Disallow: /blog.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /auth/
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /properties
+Disallow: /devices
+Disallow: /alerts
+Disallow: /contacts
+Disallow: /support
+Disallow: /settings
+Disallow: /admin
+Disallow: /app.html
+Disallow: /blog.html
+
 Sitemap: https://monitorusa.ai/sitemap.xml

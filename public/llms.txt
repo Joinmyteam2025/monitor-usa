@@ -1,0 +1,31 @@
+# MonitorUSA.ai
+
+> AI-assisted alarm monitoring portal from Garner Financial Partners LLC. Month-to-month plans start at $14.99/mo.
+
+MonitorUSA.ai is the customer portal for properties, devices, alerts, emergency contacts, and a subscription. The public FAQ states that this website does not place 911 calls. Dispatch is part of the AI Protect and Total Command offers and is not connected in this portal yet. The portal does not stream live camera video.
+
+## Pricing
+
+- [Smart Watch](https://monitorusa.ai/#pricing): $14.99/mo. Self-monitor with AI-powered alerts & app control
+- [AI Protect](https://monitorusa.ai/#pricing): $24.99/mo. 24/7 AI agents monitoring & dispatching for you
+- [Total Command](https://monitorusa.ai/#pricing): $34.99/mo. Complete AI security with smart home & video verification
+
+All three plans are month-to-month. Published prices are on the homepage. Signup does not describe a free trial.
+
+## Links
+
+- [Home](https://monitorusa.ai/): Product overview, features, and pricing.
+- [Features](https://monitorusa.ai/#features): Feature cards on the homepage.
+- [Pricing](https://monitorusa.ai/#pricing): Smart Watch, AI Protect, and Total Command.
+- [Create an account](https://monitorusa.ai/signup): Name, email, phone, and password. Choose a plan, then verify email.
+- [Offer](https://monitorusa.ai/offer): Public offer page for the plans.
+- [Contact](https://monitorusa.ai/contact): Phone, email, address, and a message form that opens email to support@garnerfinancialpartners.com.
+- [FAQ](https://monitorusa.ai/faq): Portal answers on plans, contracts, dispatch, and cameras.
+- [Blog](https://monitorusa.ai/blog): Articles published in the MonitorUSA account.
+- [About](https://monitorusa.ai/about-us): Company and founder.
+
+## Optional
+
+- [Terms of Service](https://monitorusa.ai/terms)
+- [Privacy Policy](https://monitorusa.ai/privacy)
+- [Sign in](https://monitorusa.ai/login): Existing customers. This route is not indexed.
