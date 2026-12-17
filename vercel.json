@@ -1,8 +1,64 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|__viktor_meta\\.json).*)",
-      "destination": "/index.html"
+      "source": "/login",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/signup",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/verify-email",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/properties",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/devices",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/alerts",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/contacts",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/support",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/settings",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/auth/callback",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog.html"
     }
   ]
 }

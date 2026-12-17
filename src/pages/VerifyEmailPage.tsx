@@ -6,8 +6,10 @@ import { pathAfterAuth } from "@/lib/selectedPlan";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useNoIndex } from "@/seo/PageMeta";
 
 export function VerifyEmailPage() {
+  useNoIndex();
   const { signIn } = useAuthActions();
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -68,11 +70,11 @@ export function VerifyEmailPage() {
         >
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" name="email" type="email" defaultValue={email} required />
+            <Input id="email" name="email" type="email" autoComplete="email" defaultValue={email} required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="code">Code</Label>
-            <Input id="code" name="code" defaultValue={code} required />
+            <Input id="code" name="code" autoComplete="one-time-code" defaultValue={code} required />
           </div>
           <Button type="submit" className="w-full" disabled={loading}>Verify and continue</Button>
         </form>

@@ -6,12 +6,16 @@ import { Calendar, Clock, ArrowLeft, ArrowRight, Share2, Heart, MessageCircle, C
 
 // Persistent visitor ID for likes/comments
 function getVisitorId(): string {
-  let id = localStorage.getItem("_visitor_id");
-  if (!id) {
-    id = "v_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-    localStorage.setItem("_visitor_id", id);
+  try {
+    let id = localStorage.getItem("_visitor_id");
+    if (!id) {
+      id = `v_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+      localStorage.setItem("_visitor_id", id);
+    }
+    return id;
+  } catch {
+    return "v_anonymous";
   }
-  return id;
 }
 
 interface ArticlePageProps {
@@ -77,7 +81,13 @@ export function ArticlePage({
   const [visitorId] = useState(getVisitorId);
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
-  const [commentName, setCommentName] = useState(() => localStorage.getItem("_comment_name") || "");
+  const [commentName, setCommentName] = useState(() => {
+    try {
+      return localStorage.getItem("_comment_name") || "";
+    } catch {
+      return "";
+    }
+  });
   const [commentText, setCommentText] = useState("");
   const [commentSubmitting, setCommentSubmitting] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
@@ -118,6 +128,20 @@ export function ArticlePage({
       let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement;
       if (!meta) { meta = document.createElement("meta"); meta.name = "description"; document.head.appendChild(meta); }
       meta.content = article.metaDescription || article.excerpt;
+      let robots = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.name = "robots";
+        document.head.appendChild(robots);
+      }
+      robots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+      let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.appendChild(canonical);
+      }
+      canonical.href = `${siteUrl}/blog/${article.slug}`;
       const ogTags: Record<string, string> = {
         "og:title": article.metaTitle || article.title,
         "og:description": article.metaDescription || article.excerpt,
@@ -131,6 +155,10 @@ export function ArticlePage({
         if (!tag) { tag = document.createElement("meta"); tag.setAttribute("property", prop); document.head.appendChild(tag); }
         tag.content = content;
       });
+    } else if (article === null) {
+      document.title = `Article not found — ${siteName}`;
+      const robots = document.querySelector('meta[name="robots"]');
+      if (robots) robots.setAttribute("content", "noindex, nofollow");
     }
   }, [article, siteName, siteUrl]);
 
@@ -520,23 +548,32 @@ export function ArticlePage({
             Discussion ({comments.length})
           </h3>
 
-          {/* Comment form */}
-          <div className="rounded-xl bg-white/[0.03] border border-white/10 p-5 mb-8">
+          <form
+            className="rounded-xl bg-white/[0.03] border border-white/10 p-5 mb-8"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void handleComment();
+            }}
+          >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 flex-shrink-0">
                 <User className="w-5 h-5" />
               </div>
-              <input type="text" placeholder="Your name" value={commentName} onChange={(e) => setCommentName(e.target.value)} className="flex-1 bg-transparent border-b border-white/10 text-white placeholder-gray-500 py-2 focus:outline-none focus:border-white/30 text-sm" maxLength={100} />
+              <div className="flex-1">
+                <label htmlFor="comment-name" className="text-xs text-gray-400">Name</label>
+                <input id="comment-name" name="name" type="text" autoComplete="name" placeholder="Your name" value={commentName} onChange={(e) => setCommentName(e.target.value)} className="w-full bg-transparent border-b border-white/10 text-white placeholder-gray-500 py-2 focus:outline-none focus:border-white/30 text-sm" maxLength={100} />
+              </div>
             </div>
-            <textarea placeholder="Share your thoughts on this article..." value={commentText} onChange={(e) => setCommentText(e.target.value)} rows={3} className="w-full bg-white/[0.03] border border-white/10 rounded-lg text-white placeholder-gray-500 p-3 focus:outline-none focus:border-white/20 text-sm resize-none" maxLength={2000} />
+            <label htmlFor="comment-body" className="text-xs text-gray-400">Comment</label>
+            <textarea id="comment-body" name="comment" placeholder="Share your thoughts on this article..." value={commentText} onChange={(e) => setCommentText(e.target.value)} rows={3} className="w-full bg-white/[0.03] border border-white/10 rounded-lg text-white placeholder-gray-500 p-3 focus:outline-none focus:border-white/20 text-sm resize-none" maxLength={2000} />
             <div className="flex items-center justify-between mt-3">
               <span className="text-xs text-gray-600">{commentText.length}/2000</span>
-              <button onClick={handleComment} disabled={commentSubmitting || !commentText.trim() || !commentName.trim()} className="flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all hover:scale-[1.02]" style={{ backgroundColor: accentColor }}>
+              <button type="submit" disabled={commentSubmitting || !commentText.trim() || !commentName.trim()} className="flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all hover:scale-[1.02]" style={{ backgroundColor: accentColor }}>
                 <Send className="w-4 h-4" />
                 {commentSubmitting ? "Posting..." : "Post Comment"}
               </button>
             </div>
-          </div>
+          </form>
 
           {/* Comments list */}
           {comments.length > 0 ? (

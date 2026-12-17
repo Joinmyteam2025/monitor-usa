@@ -1,6 +1,7 @@
 import TermsPage from "@/pages/TermsPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import FaqPage from "@/pages/FaqPage";
+import ContactPage from "@/pages/ContactPage";
 import PublicAboutPage from "@/pages/PublicAboutPage";
 import { Route, Routes } from "react-router-dom";
 import { OAUTH_CALLBACK_PATH } from "@/auth/oauthReturn";
@@ -71,6 +72,7 @@ export function AuthenticatedRoutes() {
       <Route path="/blog/:slug" element={<ArticlePage />} />
               <Route path="/faq" element={<FaqPage />} />
               <Route path="/about-us" element={<PublicAboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
 
 
       <Route path="*" element={<NotFoundPage />} />

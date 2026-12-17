@@ -7,6 +7,7 @@ import {
   pageLoadHadOAuthCode,
   pageLoadReturnedFromViktorSignIn,
 } from "@/auth/oauthReturn";
+import { useNoIndex } from "@/seo/PageMeta";
 
 // A successful return carries ?code=... that Convex Auth exchanges in the
 // background. If no session materialized after this long, treat the attempt
@@ -52,6 +53,7 @@ export function ViktorOAuthCallbackPage({
   returnedFromSignIn?: boolean;
 }) {
   const { isAuthenticated, isLoading } = useConvexAuth();
+  useNoIndex();
   const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {

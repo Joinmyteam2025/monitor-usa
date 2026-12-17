@@ -26,6 +26,7 @@ export function PublicHeader() {
           <Link to="/faq" className="text-sm text-slate-300 hover:text-white transition-colors">FAQ</Link>
           <Link to="/blog" className="text-sm text-slate-300 hover:text-white transition-colors">Blog</Link>
           <Link to="/about-us" className="text-sm text-slate-300 hover:text-white transition-colors">About</Link>
+          <Link to="/contact" className="text-sm text-slate-300 hover:text-white transition-colors">Contact</Link>
         </nav>
         <button
           type="button"
@@ -63,6 +64,7 @@ export function PublicHeader() {
           <Link to="/faq" onClick={() => setOpen(false)} className="text-sm text-slate-300">FAQ</Link>
           <Link to="/blog" onClick={() => setOpen(false)} className="text-sm text-slate-300">Blog</Link>
           <Link to="/about-us" onClick={() => setOpen(false)} className="text-sm text-slate-300">About</Link>
+          <Link to="/contact" onClick={() => setOpen(false)} className="text-sm text-slate-300">Contact</Link>
           <Link to="/offer" onClick={() => setOpen(false)} className="text-sm text-slate-300">Offer</Link>
         </div>
       )}

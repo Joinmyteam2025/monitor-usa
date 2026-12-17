@@ -1,5 +1,6 @@
 import { useMutation } from "convex/react";
 import { useEffect } from "react";
+import { useNoIndex } from "@/seo/PageMeta";
 import { Outlet } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
 import { AppSidebar } from "./AppSidebar";
@@ -7,6 +8,7 @@ import { Header } from "./Header";
 import { SidebarInset, SidebarProvider } from "./ui/sidebar";
 
 export function AppLayout() {
+  useNoIndex();
   const ensureAccess = useMutation(api.users.ensureAccess);
   useEffect(() => {
     void ensureAccess().catch(() => {

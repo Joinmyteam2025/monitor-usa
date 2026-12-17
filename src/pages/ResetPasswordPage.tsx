@@ -5,8 +5,10 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useNoIndex } from "@/seo/PageMeta";
 
 export function ResetPasswordPage() {
+  useNoIndex();
   const { signIn } = useAuthActions();
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -56,7 +58,7 @@ export function ResetPasswordPage() {
           >
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" defaultValue={email} required />
+              <Input id="email" name="email" type="email" autoComplete="email" defaultValue={email} required />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
               {loading && <Loader2 className="size-4 animate-spin" />}
@@ -85,11 +87,11 @@ export function ResetPasswordPage() {
           >
             <div className="space-y-2">
               <Label htmlFor="code">Code from the email</Label>
-              <Input id="code" name="code" defaultValue={code} required />
+              <Input id="code" name="code" autoComplete="one-time-code" defaultValue={code} required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="newPassword">New password</Label>
-              <Input id="newPassword" name="newPassword" type="password" minLength={6} required />
+              <Input id="newPassword" name="newPassword" type="password" autoComplete="new-password" minLength={6} required />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
               {loading && <Loader2 className="size-4 animate-spin" />}

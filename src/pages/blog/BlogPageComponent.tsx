@@ -1,20 +1,10 @@
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, Clock, ArrowRight, Search, ArrowLeft } from "lucide-react";
-
-// SEO: inject JSON-LD for Blog listing
-function BlogListingSchema({ siteUrl, siteName }: { siteUrl: string; siteName: string }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    name: `${siteName} Blog`,
-    url: `${siteUrl}/blog`,
-    publisher: { "@type": "Organization", name: siteName, url: siteUrl },
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
-}
+import { PageMeta } from "@/seo/PageMeta";
+import { INDEX_ROBOTS, PAGES } from "@/seo/site";
 
 interface BlogPageProps {
   siteName: string;
@@ -85,13 +75,6 @@ export function BlogPage({
   });
   const articles = result ?? [];
 
-  useEffect(() => {
-    document.title = `Expert Insights & Resources — ${siteName} Blog`;
-    let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement;
-    if (!meta) { meta = document.createElement("meta"); meta.name = "description"; document.head.appendChild(meta); }
-    meta.content = `Expert articles, guides, and insights from ${siteName}. Stay informed with the latest strategies and industry knowledge.`;
-  }, [siteName]);
-
   const categories = Array.from(new Set(articles.map((a: any) => a.category).filter(Boolean)));
   const filtered = searchQuery
     ? articles.filter((a: any) =>
@@ -106,7 +89,20 @@ export function BlogPage({
 
   return (
     <div className="min-h-screen bg-[#0A1628]">
-      <BlogListingSchema siteUrl={siteUrl} siteName={siteName} />
+      <PageMeta
+        title={PAGES.blog.title}
+        description={PAGES.blog.description}
+        path={PAGES.blog.path}
+        robots={INDEX_ROBOTS}
+        jsonLd={[
+          {
+            "@type": "Blog",
+            name: `${siteName} Blog`,
+            url: `${siteUrl}/blog`,
+            publisher: { "@type": "Organization", name: siteName, url: siteUrl },
+          },
+        ]}
+      />
 
       {/* Navigation */}
       {showNav && <BlogNavBar siteName={siteName} siteUrl={siteUrl} accentColor={accentColor} ctaUrl={ctaUrl} ctaText={ctaText} />}
@@ -127,8 +123,11 @@ export function BlogPage({
             </div>
             <div className="relative w-full md:w-80 flex-shrink-0">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+              <label htmlFor="blog-search" className="sr-only">Search articles</label>
               <input
-                type="text"
+                id="blog-search"
+                name="q"
+                type="search"
                 placeholder="Search articles..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -249,7 +248,9 @@ export function BlogPage({
         )}
 
         {/* Empty state */}
-        {filtered.length === 0 && (
+        {result === undefined ? (
+          <p className="text-center text-gray-400 py-20">Loading articles…</p>
+        ) : filtered.length === 0 ? (
           <div className="text-center py-20">
             <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4">
               <Search className="w-8 h-8 text-gray-600" />
@@ -257,7 +258,7 @@ export function BlogPage({
             <h3 className="text-xl font-bold text-white mb-2">No articles found</h3>
             <p className="text-gray-400">Try adjusting your search or browse all categories.</p>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

@@ -1,25 +1,12 @@
-import { useEffect } from "react";
 import { COMPANY } from "../../convex/company";
 import { Link } from "react-router-dom";
 import { ArrowRight, Shield, Zap, Users, Award, Target, Heart } from "lucide-react";
+import { PageMeta } from "@/seo/PageMeta";
+import { INDEX_ROBOTS, PAGES, organizationNode } from "@/seo/site";
 
 const ACCENT = "#3B82F6";
 
 export default function AboutPage() {
-  useEffect(() => {
-    document.title = "About — MonitorUSA";
-    let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement;
-    if (!meta) { meta = document.createElement("meta"); meta.name = "description"; document.head.appendChild(meta); }
-    meta.content = "AI-powered home security alarm monitoring platform. Smart, affordable home security with professional monitoring and instant alerts.";
-    
-    // Organization JSON-LD
-    const schema = {"@context": "https://schema.org", "@type": "Organization", "name": "MonitorUSA", "url": "https://monitorusa.ai", "description": "AI-powered home security alarm monitoring platform. Smart, affordable home security with professional monitoring and instant alerts.", "foundingDate": "2024", "founder": {"@type": "Person", "name": "Zach Garner", "url": "https://iamzachgarner.com"}, "logo": {"@type": "ImageObject", "url": "https://monitorusa.ai/og-image.png"}, "address": {"@type": "PostalAddress", "addressCountry": "US"}, "sameAs": ["https://garnerfinancialpartners.com", "https://iamzachgarner.com"]};
-    let script = document.getElementById("about-jsonld") as HTMLScriptElement;
-    if (!script) { script = document.createElement("script"); script.id = "about-jsonld"; script.type = "application/ld+json"; document.head.appendChild(script); }
-    script.textContent = JSON.stringify(schema);
-    return () => { script?.remove(); };
-  }, []);
-
   const values = [
     { icon: Shield, title: "Trust & Security", desc: "Enterprise-grade security protecting every piece of your data. Your privacy is our foundation." },
     { icon: Zap, title: "AI-Powered Innovation", desc: "Cutting-edge artificial intelligence that works for you 24/7, automating and optimizing everything." },
@@ -31,6 +18,13 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-[#0a1628] text-white">
+      <PageMeta
+        title={PAGES.about.title}
+        description={PAGES.about.description}
+        path={PAGES.about.path}
+        robots={INDEX_ROBOTS}
+        jsonLd={[organizationNode({ founder: true })]}
+      />
       <nav className="sticky top-0 z-50 backdrop-blur-xl border-b border-white/10" style={{ background: "rgba(10,22,40,0.92)" }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-2 text-white font-extrabold text-lg">
@@ -42,6 +36,7 @@ export default function AboutPage() {
           <div className="flex items-center gap-4">
             <Link to="/blog" className="text-sm text-gray-400 hover:text-white transition-colors">Blog</Link>
             <Link to="/faq" className="text-sm text-gray-400 hover:text-white transition-colors">FAQ</Link>
+            <Link to="/contact" className="text-sm text-gray-400 hover:text-white transition-colors">Contact</Link>
             <Link to="/signup" className="px-5 py-2 rounded-lg text-sm font-semibold text-white" style={{ backgroundColor: ACCENT }}>Get Started</Link>
           </div>
         </div>

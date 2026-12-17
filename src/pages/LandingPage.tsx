@@ -27,6 +27,9 @@ import {
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { PageMeta } from "@/seo/PageMeta";
+import { LANDING_FEATURES } from "@/seo/landingFeatures";
+import { INDEX_ROBOTS, PAGES, homeJsonLd } from "@/seo/site";
 
 /* ─── Brand Colors ─── */
 const BRAND = {
@@ -44,44 +47,20 @@ const BRAND = {
   amber: "#F59E0B",
 };
 
-const FEATURES = [
-  {
-    icon: Eye,
-    title: "AI Intrusion Detection",
-    description: "Advanced AI analyzes camera feeds in real-time to detect unauthorized entry, suspicious behavior, and potential threats before they escalate.",
-    color: BRAND.cyan,
-  },
-  {
-    icon: Flame,
-    title: "Fire & Smoke Detection",
-    description: "Instant smoke and heat detection triggers AI emergency protocols — automatically calling fire departments and alerting your contacts.",
-    color: BRAND.red,
-  },
-  {
-    icon: Wind,
-    title: "CO & Gas Leak Alerts",
-    description: "Carbon monoxide and gas sensors monitored 24/7 by AI. Life-threatening situations get immediate emergency dispatch.",
-    color: BRAND.amber,
-  },
-  {
-    icon: Droplets,
-    title: "Flood & Water Detection",
-    description: "Sensors detect water leaks and flooding early. AI alerts you so you can respond before the damage spreads.",
-    color: BRAND.electric,
-  },
-  {
-    icon: Camera,
-    title: "Smart Camera Integration",
-    description: "Connect any camera or doorbell. AI watches your feeds 24/7 with person, vehicle, and package detection.",
-    color: BRAND.cyan,
-  },
-  {
-    icon: Bot,
-    title: "AI Emergency Response",
-    description: "No human call center delays. AI agents assess threats instantly and dispatch police, fire, or EMS in seconds — not minutes.",
-    color: BRAND.green,
-  },
+const FEATURE_STYLE = [
+  { icon: Eye, color: BRAND.cyan },
+  { icon: Flame, color: BRAND.red },
+  { icon: Wind, color: BRAND.amber },
+  { icon: Droplets, color: BRAND.electric },
+  { icon: Camera, color: BRAND.cyan },
+  { icon: Bot, color: BRAND.green },
 ];
+
+const FEATURES = LANDING_FEATURES.map((feature, index) => ({
+  ...feature,
+  icon: FEATURE_STYLE[index].icon,
+  color: FEATURE_STYLE[index].color,
+}));
 
 const FAQ_ITEMS = [
   {
@@ -115,22 +94,15 @@ const FAQ_ITEMS = [
 ];
 
 function FAQItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-white/10">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between py-5 text-left group"
-      >
+    <details className="border-b border-white/10 group">
+      <summary className="w-full flex items-center justify-between py-5 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         <span className="text-lg font-medium text-white pr-4 group-hover:text-cyan-400 transition-colors">{q}</span>
-        {open ? <ChevronUp className="size-5 text-cyan-400 shrink-0" /> : <ChevronDown className="size-5 text-slate-400 shrink-0" />}
-      </button>
-      {open && (
-        <div className="pb-5 text-slate-300 leading-relaxed">
-          {a}
-        </div>
-      )}
-    </div>
+        <ChevronDown className="size-5 text-slate-400 shrink-0 group-open:hidden" />
+        <ChevronUp className="size-5 text-cyan-400 shrink-0 hidden group-open:block" />
+      </summary>
+      <div className="pb-5 text-slate-300 leading-relaxed">{a}</div>
+    </details>
   );
 }
 
@@ -166,6 +138,13 @@ function LandingPageView({
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden" style={{ background: BRAND.navy }}>
+      <PageMeta
+        title={PAGES.home.title}
+        description={PAGES.home.description}
+        path={PAGES.home.path}
+        robots={INDEX_ROBOTS}
+        jsonLd={homeJsonLd(FAQ_ITEMS)}
+      />
 
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden min-h-[90vh] flex items-center" style={{ background: BRAND.navy }}>
@@ -570,7 +549,12 @@ function LandingPageView({
 }
 
 export function LandingPage() {
-  const { isAuthenticated, isLoading } = useConvexAuth();
+  const liveAuth = useConvexAuth();
+  // Prerender runs without a signed-in session. The browser build ignores this
+  // branch and keeps the live auth state.
+  const { isAuthenticated, isLoading } = import.meta.env.SSR
+    ? { isAuthenticated: false, isLoading: false }
+    : liveAuth;
   return (
     <LandingPageView
       isAuthenticated={isAuthenticated}

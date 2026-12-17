@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { PageMeta } from "@/seo/PageMeta";
+import { INDEX_ROBOTS, PAGES, faqPageNode, softwareNode } from "@/seo/site";
 import {
   ArrowRight, CheckCircle2, Shield, Star, Clock, Zap,
   Bot, Camera, Lock, Cpu,
@@ -49,7 +50,9 @@ const VALUE_STACK = [
 
 function FadeInSection({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -66,8 +69,17 @@ function FadeInSection({ children, delay = 0, className = "" }: { children: Reac
 
 /* ═══ MAIN COMPONENT ═══ */
 
+const OFFER_FAQS = [
+  { q: "\"How does AI monitoring replace a traditional call center?\"", a: "Our AI agents process alarm signals and camera feeds instantly — no hold times, no human delays. When a threat is verified, AI dispatches emergency services directly and contacts your emergency contacts simultaneously. Response time is measured in seconds, not minutes." },
+  { q: "\"Will it work with my existing alarm system?\"", a: "MonitorUSA.ai works with most existing alarm panels, cameras, and sensors. We support Ring, Nest, Arlo, SimpliSafe panels, Honeywell, DSC, and many more. If you're starting fresh, we'll recommend compatible devices for your setup." },
+  { q: "\"Is there a long-term contract?\"", a: "No. All MonitorUSA.ai plans are month-to-month. Cancel or switch plans anytime from your dashboard. No cancellation fees, no hidden charges. We earn your business every month." },
+  { q: "\"What happens when an alarm is triggered?\"", a: "AI instantly analyzes the signal and any available camera feeds. If the threat is verified, AI dispatches emergency services, contacts your emergency contacts with situation details, and sends you a real-time alert — all within seconds." },
+  { q: "\"Does MonitorUSA.ai dispatch police and fire?\"", a: "The AI Protect and Total Command offers include emergency dispatch. This website does not place 911 calls. A dispatch provider is not connected in the portal yet." },
+  { q: "\"What's the client portal?\"", a: "Your account at monitorusa.ai. You can add properties, register devices, store emergency contacts, and review alerts. Live camera feeds are not available in this portal." },
+  { q: "\"How much does it cost?\"", a: `Smart Watch is ${PLANS[0].priceLabel}/mo, AI Protect is ${PLANS[1].priceLabel}/mo, and Total Command is ${PLANS[2].priceLabel}/mo. Plans are month-to-month. Competitor prices are not listed here.` },
+];
+
 export function OfferPage() {
-  useDocumentTitle("Special Offer");
   const videoSectionRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const { trackCTA } = useOfferTracking(videoRef);
@@ -84,6 +96,16 @@ export function OfferPage() {
 
   return (
     <div className="min-h-screen text-white" style={{ background: BRAND.navy }}>
+      <PageMeta
+        title={PAGES.offer.title}
+        description={PAGES.offer.description}
+        path={PAGES.offer.path}
+        robots={INDEX_ROBOTS}
+        jsonLd={[
+          softwareNode(),
+          faqPageNode(OFFER_FAQS, "https://monitorusa.ai/offer#faq"),
+        ]}
+      />
 
       {/* ═══ HEADER ═══ */}
       <header className="border-b border-white/10 backdrop-blur-xl sticky top-0 z-50" style={{ background: `${BRAND.navy}f2`, borderColor: `${BRAND.cyan}1a` }}>
@@ -91,9 +113,9 @@ export function OfferPage() {
           <Link to="/" className="flex items-center gap-2 group">
             <Shield className="size-7 transition-transform duration-300 group-hover:scale-110" style={{ color: BRAND.cyan }} />
             <div>
-              <h1 className="text-lg font-bold text-white tracking-wide leading-tight">
+              <p className="text-lg font-bold text-white tracking-wide leading-tight">
                 MonitorUSA<span style={{ color: BRAND.cyan }}>.ai</span>
-              </h1>
+              </p>
               <p className="text-[9px] tracking-[0.15em] uppercase font-medium -mt-0.5 text-white/40">
                 AI-Powered Home Security
               </p>
@@ -353,15 +375,7 @@ export function OfferPage() {
         <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <h3 className="text-xl font-bold text-center mb-8">Common Questions</h3>
           <div className="space-y-4">
-            {[
-              { q: "\"How does AI monitoring replace a traditional call center?\"", a: "Our AI agents process alarm signals and camera feeds instantly — no hold times, no human delays. When a threat is verified, AI dispatches emergency services directly and contacts your emergency contacts simultaneously. Response time is measured in seconds, not minutes." },
-              { q: "\"Will it work with my existing alarm system?\"", a: "MonitorUSA.ai works with most existing alarm panels, cameras, and sensors. We support Ring, Nest, Arlo, SimpliSafe panels, Honeywell, DSC, and many more. If you're starting fresh, we'll recommend compatible devices for your setup." },
-              { q: "\"Is there a long-term contract?\"", a: "No. All MonitorUSA.ai plans are month-to-month. Cancel or switch plans anytime from your dashboard. No cancellation fees, no hidden charges. We earn your business every month." },
-              { q: "\"What happens when an alarm is triggered?\"", a: "AI instantly analyzes the signal and any available camera feeds. If the threat is verified, AI dispatches emergency services, contacts your emergency contacts with situation details, and sends you a real-time alert — all within seconds." },
-              { q: "\"Does MonitorUSA.ai dispatch police and fire?\"", a: "The AI Protect and Total Command offers include emergency dispatch. This website does not place 911 calls. A dispatch provider is not connected in the portal yet." },
-              { q: "\"What's the client portal?\"", a: "Your account at monitorusa.ai. You can add properties, register devices, store emergency contacts, and review alerts. Live camera feeds are not available in this portal." },
-              { q: "\"How much does it cost?\"", a: `Smart Watch is ${PLANS[0].priceLabel}/mo, AI Protect is ${PLANS[1].priceLabel}/mo, and Total Command is ${PLANS[2].priceLabel}/mo. Plans are month-to-month. Competitor prices are not listed here.` },
-            ].map((item, i) => (
+            {OFFER_FAQS.map((item, i) => (
               <FadeInSection key={i} delay={i * 60}>
                 <div className="rounded-xl p-5" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)" }}>
                   <p className="text-white/90 font-semibold text-sm mb-2">{item.q}</p>

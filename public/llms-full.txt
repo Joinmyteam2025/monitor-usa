@@ -1,0 +1,157 @@
+# MonitorUSA.ai
+
+> AI-assisted alarm monitoring portal from Garner Financial Partners LLC. Month-to-month plans start at $14.99/mo.
+
+This file expands [llms.txt](https://monitorusa.ai/llms.txt) with the plan text, homepage feature cards, and FAQ answers published on the site.
+
+## Who it is for
+
+Homeowners and property owners who want an account for alarm monitoring: properties, devices, alerts, emergency contacts, and a month-to-month subscription. The operator is Garner Financial Partners LLC, 15169 N Scottsdale Rd Suite 205, Scottsdale, AZ 85254. Phone 208-254-2452. Email support@garnerfinancialpartners.com.
+
+## What the portal does today
+
+The FAQ on https://monitorusa.ai/faq is the constraint on marketing claims:
+
+- The portal stores properties, devices, alerts, emergency contacts, and a subscription.
+- It does not place 911 calls.
+- Dispatch is part of the AI Protect and Total Command offers and is not connected in this portal yet.
+- Cameras can be registered. This portal does not stream video. New devices are saved as offline.
+- Plans are month-to-month. Cancellation stops renewal at the end of the current billing period. No refund is promised.
+- There is no published free trial. Create an account at https://monitorusa.ai/signup.
+
+## Homepage summary
+
+AI-powered alarm monitoring that replaces traditional call centers. 24/7 AI agents detect threats, assess situations, and dispatch emergency services in seconds. Starting at $14.99/mo.
+
+The homepage also compares the product with traditional call-center monitoring and lists these feature cards:
+
+### AI Intrusion Detection
+
+Advanced AI analyzes camera feeds in real-time to detect unauthorized entry, suspicious behavior, and potential threats before they escalate.
+
+### Fire & Smoke Detection
+
+Instant smoke and heat detection triggers AI emergency protocols — automatically calling fire departments and alerting your contacts.
+
+### CO & Gas Leak Alerts
+
+Carbon monoxide and gas sensors monitored 24/7 by AI. Life-threatening situations get immediate emergency dispatch.
+
+### Flood & Water Detection
+
+Sensors detect water leaks and flooding early. AI alerts you so you can respond before the damage spreads.
+
+### Smart Camera Integration
+
+Connect any camera or doorbell. AI watches your feeds 24/7 with person, vehicle, and package detection.
+
+### AI Emergency Response
+
+No human call center delays. AI agents assess threats instantly and dispatch police, fire, or EMS in seconds — not minutes.
+
+## Pricing
+
+### Smart Watch — $14.99/mo
+
+Self-monitor with AI-powered alerts & app control
+
+- MonitorUSA AI App (iOS & Android)
+- Real-time push notifications
+- Camera & doorbell live feeds
+- AI motion detection & alerts
+- 30-day event history
+- Arm/disarm remotely
+- Object detection (person, vehicle, package)
+- No long-term contract
+Not included:
+- 24/7 AI Pro Monitoring
+- Emergency dispatch
+- Smart home automation
+
+### AI Protect — $24.99/mo
+
+24/7 AI agents monitoring & dispatching for you
+
+- Everything in Smart Watch, plus:
+- 24/7 AI Pro Monitoring
+- AI-powered emergency dispatch
+- Intrusion, fire, CO, flood monitoring
+- AI Messenger™ — false alarm reduction
+- Cellular backup connection
+- Emergency contact notifications
+- AI chat & voice support 24/7
+- No long-term contract
+Not included:
+- Video verification
+- Smart home automation
+
+### Total Command — $34.99/mo
+
+Complete AI security with smart home & video verification
+
+- Everything in AI Protect, plus:
+- AI video verification
+- 24/7 live camera view
+- Intelligent AI threat analysis
+- Smart home automation
+- Device control & scenes
+- Air quality monitoring
+- Priority AI response
+- Predictive threat analysis
+- No long-term contract
+
+Signup links:
+
+- Smart Watch: https://monitorusa.ai/signup?plan=smart_watch
+- AI Protect: https://monitorusa.ai/signup?plan=ai_protect
+- Total Command: https://monitorusa.ai/signup?plan=total_command
+
+## FAQ
+
+### What is MonitorUSA?
+
+MonitorUSA is an AI-assisted alarm monitoring portal from Garner Financial Partners. You keep properties, devices, alerts, emergency contacts, and a subscription in one account.
+
+### How do I create an account?
+
+Open Sign up, enter your name, email, and a password, then confirm the code in the verification email. The first screen after that asks you to add a property.
+
+### What do the plans cost?
+
+Smart Watch is $14.99/mo. AI Protect is $24.99/mo. Total Command is $34.99/mo. All three are month-to-month.
+
+### Is there a long-term contract?
+
+No. The published plans are month-to-month. You can cancel from Settings anytime. Cancellation stops renewal at the end of the current billing period. No refund is promised.
+
+### Does this website dispatch police or fire?
+
+No. The portal stores alerts and contacts. It does not place 911 calls. Dispatch is part of the AI Protect and Total Command offers and is not connected in this portal yet.
+
+### Can I see live camera video here?
+
+Not yet. You can register a camera, but this portal does not stream video. New devices are saved as offline.
+
+### How do I reset my password?
+
+Use Forgot password on the sign-in page, or open Reset password. The email contains a code and a link. Set a new password on that page and you are signed in.
+
+### Who do I contact?
+
+Garner Financial Partners LLC, 15169 N Scottsdale Rd Suite 205, Scottsdale, AZ 85254. Phone 208-254-2452. Email support@garnerfinancialpartners.com.
+
+## Links
+
+- [Home](https://monitorusa.ai/)
+- [Features](https://monitorusa.ai/#features)
+- [Pricing](https://monitorusa.ai/#pricing)
+- [Create an account](https://monitorusa.ai/signup)
+- [Offer](https://monitorusa.ai/offer)
+- [Contact](https://monitorusa.ai/contact)
+- [FAQ](https://monitorusa.ai/faq)
+- [Blog](https://monitorusa.ai/blog)
+- [About](https://monitorusa.ai/about-us)
+- [Terms of Service](https://monitorusa.ai/terms)
+- [Privacy Policy](https://monitorusa.ai/privacy)
+
+Visitor-facing documentation is the FAQ, the blog, the terms, and the privacy policy. There is no separate docs site.
