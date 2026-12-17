@@ -37,7 +37,17 @@ function ArticleNavBar({ siteName, siteUrl, accentColor, ctaUrl, ctaText }: { si
           <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black text-white" style={{ background: `linear-gradient(135deg, ${accentColor}, ${accentColor}cc)` }}>
             {siteName.charAt(0)}
           </div>
-          <span className="hidden sm:inline">{siteName}</span>
+          <span className="hidden sm:inline">
+            {siteName.includes("™") ? (
+              <>
+                {siteName.slice(0, siteName.indexOf("™"))}
+                <sup>™</sup>
+                {siteName.slice(siteName.indexOf("™") + 1)}
+              </>
+            ) : (
+              siteName
+            )}
+          </span>
         </a>
         <div className="hidden md:flex items-center gap-6">
           <a href={siteUrl} className="text-sm text-gray-400 hover:text-white transition-colors font-medium">Home</a>

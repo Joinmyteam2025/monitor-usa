@@ -41,12 +41,12 @@ try {
     applySeoToShell(
       shell,
       {
-        title: "MonitorUSA.ai Blog",
+        title: "MonitorUSA™.ai Blog",
         description: PAGES.blog.description,
         path: null,
         robots: NOINDEX_ROBOTS,
       },
-      `<main><h1>MonitorUSA.ai Blog</h1><p><a href="/blog">All articles</a></p></main>`,
+      `<main><h1>MonitorUSA™.ai Blog</h1><p><a href="/blog">All articles</a></p></main>`,
     ),
   );
 
@@ -144,7 +144,7 @@ async function loadArticles() {
         "";
       const title =
         (typeof article.metaTitle === "string" && article.metaTitle) ||
-        `${article.title} — MonitorUSA.ai`;
+        `${article.title} — MonitorUSA™.ai`;
       const published =
         typeof article.publishedAt === "number"
           ? new Date(article.publishedAt).toISOString().slice(0, 10)

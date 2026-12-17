@@ -32,7 +32,7 @@ const OUTCOMES = [
   "How smart home automation integrates with security for total control",
   "Why our AI Messenger™ contacts your emergency contacts instantly",
   "How video verification gives first responders real-time intel",
-  "Why MonitorUSA.ai costs less than traditional monitoring — with better tech",
+  "Why MonitorUSA™.ai costs less than traditional monitoring — with better tech",
 ];
 
 const VALUE_STACK = [
@@ -71,10 +71,10 @@ function FadeInSection({ children, delay = 0, className = "" }: { children: Reac
 
 const OFFER_FAQS = [
   { q: "\"How does AI monitoring replace a traditional call center?\"", a: "Our AI agents process alarm signals and camera feeds instantly — no hold times, no human delays. When a threat is verified, AI dispatches emergency services directly and contacts your emergency contacts simultaneously. Response time is measured in seconds, not minutes." },
-  { q: "\"Will it work with my existing alarm system?\"", a: "MonitorUSA.ai works with most existing alarm panels, cameras, and sensors. We support Ring, Nest, Arlo, SimpliSafe panels, Honeywell, DSC, and many more. If you're starting fresh, we'll recommend compatible devices for your setup." },
-  { q: "\"Is there a long-term contract?\"", a: "No. All MonitorUSA.ai plans are month-to-month. Cancel or switch plans anytime from your dashboard. No cancellation fees, no hidden charges. We earn your business every month." },
+  { q: "\"Will it work with my existing alarm system?\"", a: "MonitorUSA™.ai works with most existing alarm panels, cameras, and sensors. We support Ring, Nest, Arlo, SimpliSafe panels, Honeywell, DSC, and many more. If you're starting fresh, we'll recommend compatible devices for your setup." },
+  { q: "\"Is there a long-term contract?\"", a: "No. All MonitorUSA™.ai plans are month-to-month. Cancel or switch plans anytime from your dashboard. No cancellation fees, no hidden charges. We earn your business every month." },
   { q: "\"What happens when an alarm is triggered?\"", a: "AI instantly analyzes the signal and any available camera feeds. If the threat is verified, AI dispatches emergency services, contacts your emergency contacts with situation details, and sends you a real-time alert — all within seconds." },
-  { q: "\"Does MonitorUSA.ai dispatch police and fire?\"", a: "The AI Protect and Total Command offers include emergency dispatch. This website does not place 911 calls. A dispatch provider is not connected in the portal yet." },
+  { q: "\"Does MonitorUSA™.ai dispatch police and fire?\"", a: "The AI Protect and Total Command offers include emergency dispatch. This website does not place 911 calls. A dispatch provider is not connected in the portal yet." },
   { q: "\"What's the client portal?\"", a: "Your account at monitorusa.ai. You can add properties, register devices, store emergency contacts, and review alerts. Live camera feeds are not available in this portal." },
   { q: "\"How much does it cost?\"", a: `Smart Watch is ${PLANS[0].priceLabel}/mo, AI Protect is ${PLANS[1].priceLabel}/mo, and Total Command is ${PLANS[2].priceLabel}/mo. Plans are month-to-month. Competitor prices are not listed here.` },
 ];
@@ -114,7 +114,7 @@ export function OfferPage() {
             <Shield className="size-7 transition-transform duration-300 group-hover:scale-110" style={{ color: BRAND.cyan }} />
             <div>
               <p className="text-lg font-bold text-white tracking-wide leading-tight">
-                MonitorUSA<span style={{ color: BRAND.cyan }}>.ai</span>
+                MonitorUSA<sup>™</sup><span style={{ color: BRAND.cyan }}>.ai</span>
               </p>
               <p className="text-[9px] tracking-[0.15em] uppercase font-medium -mt-0.5 text-white/40">
                 AI-Powered Home Security
@@ -244,7 +244,7 @@ export function OfferPage() {
       <FadeInSection>
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-3">
-            Everything Included With MonitorUSA.ai
+            Everything Included With MonitorUSA™.ai
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-10 text-sm">
             Feature lists follow the three published plans. Prices are only the monthly plan prices below.
@@ -330,7 +330,7 @@ export function OfferPage() {
                 Your Home Is Always Unprotected — Until Now
               </h2>
               <p className="text-white/60 max-w-xl mx-auto mb-4 text-base leading-relaxed">
-                MonitorUSA plans are month-to-month. This page does not publish a measured response time.
+                MonitorUSA™ plans are month-to-month. This page does not publish a measured response time.
               </p>
 
 
@@ -417,7 +417,7 @@ export function OfferPage() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Shield className="size-6" style={{ color: BRAND.cyan }} />
-                <span className="text-sm font-bold" style={{ color: BRAND.cyan }}>MonitorUSA.ai</span>
+                <span className="text-sm font-bold" style={{ color: BRAND.cyan }}>MonitorUSA<sup>™</sup>.ai</span>
               </div>
               <p className="text-xs text-white/40 leading-relaxed">AI-Powered Home Security Monitoring. Protect What Matters Most.</p>
             </div>

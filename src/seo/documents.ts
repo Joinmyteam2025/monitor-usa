@@ -93,11 +93,11 @@ export function renderLlms(): string {
     plan =>
       `- [${plan.name}](${SITE_ORIGIN}/#pricing): ${plan.priceLabel}/mo. ${plan.description}`,
   ).join("\n");
-  return `# MonitorUSA.ai
+  return `# MonitorUSA™.ai
 
 > AI-assisted alarm monitoring portal from ${COMPANY.legalName}. Month-to-month plans start at ${STARTING_PRICE_LABEL}/mo.
 
-MonitorUSA.ai is the customer portal for properties, devices, alerts, emergency contacts, and a subscription. The public FAQ states that this website does not place 911 calls. Dispatch is part of the AI Protect and Total Command offers and is not connected in this portal yet. The portal does not stream live camera video.
+MonitorUSA™.ai is the customer portal for properties, devices, alerts, emergency contacts, and a subscription. The public FAQ states that this website does not place 911 calls. Dispatch is part of the AI Protect and Total Command offers and is not connected in this portal yet. The portal does not stream live camera video.
 
 ## Pricing
 
@@ -114,7 +114,7 @@ All three plans are month-to-month. Published prices are on the homepage. Signup
 - [Offer](${canonicalUrl("/offer")}): Public offer page for the plans.
 - [Contact](${canonicalUrl("/contact")}): Phone, email, address, and a message form that opens email to ${COMPANY.supportEmail}.
 - [FAQ](${canonicalUrl("/faq")}): Portal answers on plans, contracts, dispatch, and cameras.
-- [Blog](${canonicalUrl("/blog")}): Articles published in the MonitorUSA account.
+- [Blog](${canonicalUrl("/blog")}): Articles published in the MonitorUSA™ account.
 - [About](${canonicalUrl("/about-us")}): Company and founder.
 
 ## Optional
@@ -147,7 +147,7 @@ ${features}${excluded}`;
     "\n\n",
   );
 
-  return `# MonitorUSA.ai
+  return `# MonitorUSA™.ai
 
 > AI-assisted alarm monitoring portal from ${COMPANY.legalName}. Month-to-month plans start at ${STARTING_PRICE_LABEL}/mo.
 

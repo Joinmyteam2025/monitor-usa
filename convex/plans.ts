@@ -12,7 +12,7 @@ export const PLANS = [
     highlight: false,
     cta: "Start Smart Watch",
     features: [
-      "MonitorUSA AI App (iOS & Android)",
+      "MonitorUSA™ AI App (iOS & Android)",
       "Real-time push notifications",
       "Camera & doorbell live feeds",
       "AI motion detection & alerts",

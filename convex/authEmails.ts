@@ -54,7 +54,7 @@ export const MonitorEmail = Email({
       email,
       token,
       kind: "verification",
-      subject: "Verify your MonitorUSA email",
+      subject: "Verify your MonitorUSA™ email",
       path: "/verify-email",
       intro: "Enter this code to verify your email and finish creating your account.",
     });
@@ -72,7 +72,7 @@ export const MonitorPasswordReset = Email({
       email,
       token,
       kind: "password_reset",
-      subject: "Reset your MonitorUSA password",
+      subject: "Reset your MonitorUSA™ password",
       path: "/reset-password",
       intro: "Enter this code to set a new password.",
     });

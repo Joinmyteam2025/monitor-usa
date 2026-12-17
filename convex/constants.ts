@@ -1,1 +1,1 @@
-export const APP_NAME = "MonitorUSA.ai";
+export const APP_NAME = "MonitorUSA™.ai";

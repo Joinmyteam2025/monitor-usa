@@ -21,7 +21,7 @@ export function Header() {
           <SidebarTrigger className="text-slate-400 hover:text-white" />
           <Link to="/dashboard" className="flex items-center gap-2 font-bold text-white">
             <Shield className="size-5 text-cyan-400" />
-            <span className="hidden sm:inline">MonitorUSA<span className="text-cyan-400">.ai</span></span>
+            <span className="hidden sm:inline">MonitorUSA<sup>™</sup><span className="text-cyan-400">.ai</span></span>
           </Link>
         </div>
 

@@ -4,8 +4,8 @@ import { PLANS } from "../../convex/plans";
 /** Visible FAQ on /faq. llms.txt and FAQPage schema use this same copy. */
 export const PORTAL_FAQ: { q: string; a: string }[] = [
   {
-    q: "What is MonitorUSA?",
-    a: "MonitorUSA is an AI-assisted alarm monitoring portal from Garner Financial Partners. You keep properties, devices, alerts, emergency contacts, and a subscription in one account.",
+    q: "What is MonitorUSA™?",
+    a: "MonitorUSA™ is an AI-assisted alarm monitoring portal from Garner Financial Partners. You keep properties, devices, alerts, emergency contacts, and a subscription in one account.",
   },
   {
     q: "How do I create an account?",

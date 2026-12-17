@@ -221,7 +221,7 @@ export const processDue = internalAction({
       const firstName = extra.first_name || enrollment.contactEmail.split("@")[0];
       const vars = messageVars({ ...extra, first_name: firstName });
       const body = renderTemplate(step.body, vars);
-      const subject = renderTemplate(step.subject || "MonitorUSA", vars);
+      const subject = renderTemplate(step.subject || "MonitorUSA™", vars);
       let result;
       if (step.channel === "sms") {
         const phone =

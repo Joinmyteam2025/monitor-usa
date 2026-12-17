@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <h1 className="text-3xl font-serif font-bold text-foreground mb-6">Privacy Policy</h1>
       <div className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-muted-foreground">
         <p className="text-sm"><strong>Last Updated:</strong> July 2026</p>
-        <p className="text-sm">MonitorUSA.ai ("monitorusa.ai") is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your personal information.</p>
+        <p className="text-sm">MonitorUSA™.ai ("monitorusa.ai") is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your personal information.</p>
         <h2 className="text-lg font-bold text-foreground mt-6">Information We Collect</h2>
         <ul className="list-disc pl-5 text-sm space-y-1">
           <li>Account information (name, email, phone number)</li>

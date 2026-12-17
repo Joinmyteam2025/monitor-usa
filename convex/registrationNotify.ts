@@ -6,7 +6,6 @@
 import { v } from "convex/values";
 import { internalAction } from "./_generated/server";
 import { adminEmailAllowlist } from "./adminAllowlist";
-import { COMPANY } from "./company";
 import { sendTransactionalEmail } from "./emailDelivery";
 
 declare const process: { env: Record<string, string | undefined> };
@@ -21,12 +20,12 @@ export const notifyNewRegistration = internalAction({
   returns: v.null(),
   handler: async (_ctx, args) => {
     const fullName = `${args.firstName} ${args.lastName}`.trim() || args.email;
-    const text = `New MonitorUSA signup\n\nName: ${fullName}\nEmail: ${args.email}\nPhone: ${args.phone || "-"}\n`;
+    const text = `New MonitorUSA™ signup\n\nName: ${fullName}\nEmail: ${args.email}\nPhone: ${args.phone || "-"}\n`;
 
     for (const adminEmail of adminEmailAllowlist()) {
       const result = await sendTransactionalEmail({
         to: adminEmail,
-        subject: "New MonitorUSA signup",
+        subject: "New MonitorUSA™ signup",
         text,
         kind: "signup_notice",
       });
@@ -66,7 +65,7 @@ export const notifyNewRegistration = internalAction({
             email: args.email,
             phone: args.phone || "",
             tags: ["monitor_usa", "portal_signup"],
-            source: COMPANY.productName,
+            source: "MonitorUSA.ai",
           }),
         });
       } catch (error) {

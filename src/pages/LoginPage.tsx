@@ -11,7 +11,7 @@ export function LoginPage() {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
             <Shield className="size-8 text-cyan-400" />
-            <span className="text-2xl font-bold text-white">MonitorUSA<span className="text-cyan-400">.ai</span></span>
+            <span className="text-2xl font-bold text-white">MonitorUSA<sup>™</sup><span className="text-cyan-400">.ai</span></span>
           </div>
           <h1 className="text-2xl font-bold text-white mb-2">Welcome back</h1>
           <p className="text-slate-400">Sign in to your monitoring dashboard</p>

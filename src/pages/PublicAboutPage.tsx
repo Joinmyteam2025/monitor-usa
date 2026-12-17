@@ -31,7 +31,7 @@ export default function AboutPage() {
             <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black text-white" style={{ background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT}cc)` }}>
               M
             </div>
-            <span className="hidden sm:inline">MonitorUSA</span>
+            <span className="hidden sm:inline">MonitorUSA<sup>™</sup></span>
           </Link>
           <div className="flex items-center gap-4">
             <Link to="/blog" className="text-sm text-gray-400 hover:text-white transition-colors">Blog</Link>
@@ -49,7 +49,7 @@ export default function AboutPage() {
             About Us
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6" style={{ letterSpacing: "-0.03em" }}>
-            About <span style={{ color: ACCENT }}>MonitorUSA</span>
+            About <span style={{ color: ACCENT }}>MonitorUSA™</span>
           </h1>
           <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
             AI-powered home security alarm monitoring platform. Smart, affordable home security with professional monitoring and instant alerts.
@@ -60,7 +60,7 @@ export default function AboutPage() {
         <div className="rounded-2xl border border-white/10 p-8 md:p-12 mb-16" style={{ background: `linear-gradient(135deg, ${ACCENT}08, transparent)` }}>
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Our Mission</h2>
           <p className="text-gray-300 text-lg leading-relaxed">
-            We believe everyone deserves access to world-class home security tools, education, and resources — not just the wealthy or well-connected. MonitorUSA leverages AI and expert knowledge to democratize access and deliver real results for every member.
+            We believe everyone deserves access to world-class home security tools, education, and resources — not just the wealthy or well-connected. MonitorUSA™ leverages AI and expert knowledge to democratize access and deliver real results for every member.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export default function AboutPage() {
         <div className="rounded-2xl border border-white/10 p-8 md:p-12 mb-16">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Founded by Zach Garner</h2>
           <p className="text-gray-300 text-lg leading-relaxed mb-4">
-            Zach Garner is an AI implementation expert, serial entrepreneur, and the visionary behind Garner Financial Partners and the entire suite of platforms including NexSuite™, GTG Freight, Solar Warranty USA, MonitorUSA, and Garner Health Group.
+            Zach Garner is an AI implementation expert, serial entrepreneur, and the visionary behind Garner Financial Partners and the entire suite of platforms including NexSuite™, GTG Freight, Solar Warranty USA™, MonitorUSA™, and Garner Health Group™.
           </p>
           <p className="text-gray-300 text-lg leading-relaxed">
             With a mission to leverage artificial intelligence for real-world business impact, Zach has built an ecosystem of platforms that serve athletes, veterans, families, businesses, and professionals across every industry.
