@@ -447,7 +447,7 @@ export function OfferPage() {
             </div>
           </div>
           <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-xs text-white/30">© {new Date().getFullYear()} MonitorUSA.ai™ — A Garner Financial Partners™ Company. All rights reserved.</div>
+            <div className="text-xs text-white/30">© {new Date().getFullYear()} MonitorUSA™.ai — A Garner Financial Partners Company. All rights reserved.</div>
             <div className="flex gap-6 text-xs text-white/30">
               <Link to="/privacy" className="hover:text-cyan-400 transition-colors">Privacy</Link>
               <Link to="/terms" className="hover:text-cyan-400 transition-colors">Terms</Link>
