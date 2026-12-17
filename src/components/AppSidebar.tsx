@@ -51,7 +51,7 @@ export function AppSidebar() {
         <Link to="/dashboard" className="flex items-center gap-2.5">
           <Shield className="size-7" style={{ color: BRAND.cyan }} />
           <div>
-            <span className="font-bold text-white text-sm">MonitorUSA<span style={{ color: BRAND.cyan }}>.ai</span></span>
+            <span className="font-bold text-white text-sm">MonitorUSA<sup>™</sup><span style={{ color: BRAND.cyan }}>.ai</span></span>
             <p className="text-[10px] font-medium tracking-wider" style={{ color: BRAND.cyan }}>AI SECURITY</p>
           </div>
         </Link>

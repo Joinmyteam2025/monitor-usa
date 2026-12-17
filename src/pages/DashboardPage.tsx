@@ -142,7 +142,7 @@ export function DashboardPage() {
             <div className="inline-flex items-center justify-center size-20 rounded-2xl mb-6" style={{ background: `${BRAND.cyan}15` }}>
               <Home className="size-10" style={{ color: BRAND.cyan }} />
             </div>
-            <h2 className="text-2xl font-bold text-white mb-3">Welcome to MonitorUSA.ai</h2>
+            <h2 className="text-2xl font-bold text-white mb-3">Welcome to MonitorUSA™.ai</h2>
             <p className="text-lg mb-6 max-w-md mx-auto" style={{ color: BRAND.gray }}>
               Add a property, then register devices and emergency contacts. Devices stay offline until a monitoring connection reports in.
             </p>

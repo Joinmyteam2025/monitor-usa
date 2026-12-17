@@ -69,11 +69,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "What equipment do I need?",
-    a: "MonitorUSA.ai works with most existing alarm panels, cameras, and sensors. We support Ring, Nest, Arlo, SimpliSafe panels, Honeywell, DSC, and many more. If you're starting fresh, we'll recommend compatible devices for your setup.",
+    a: "MonitorUSA™.ai works with most existing alarm panels, cameras, and sensors. We support Ring, Nest, Arlo, SimpliSafe panels, Honeywell, DSC, and many more. If you're starting fresh, we'll recommend compatible devices for your setup.",
   },
   {
     q: "Is there a long-term contract?",
-    a: "No. All MonitorUSA.ai plans are month-to-month. Cancel or switch plans anytime from your dashboard. No cancellation fees, no hidden charges.",
+    a: "No. All MonitorUSA™.ai plans are month-to-month. Cancel or switch plans anytime from your dashboard. No cancellation fees, no hidden charges.",
   },
   {
     q: "What happens when an alarm is triggered?",
@@ -184,7 +184,7 @@ function LandingPageView({
             </h1>
 
             <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10" style={{ color: BRAND.grayLight }}>
-              MonitorUSA.ai replaces outdated call centers with AI agents that detect threats, assess situations, and dispatch emergency services — all in seconds.{" "}
+              MonitorUSA™.ai replaces outdated call centers with AI agents that detect threats, assess situations, and dispatch emergency services — all in seconds.{" "}
               <span style={{ color: BRAND.cyan }}>Starting at just $14.99/mo.</span>
             </p>
 
@@ -333,7 +333,7 @@ function LandingPageView({
               Why Switch to AI
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              MonitorUSA.ai vs Traditional Monitoring
+              MonitorUSA™.ai vs Traditional Monitoring
             </h2>
           </div>
 
@@ -373,7 +373,7 @@ function LandingPageView({
                   <div className="size-10 rounded-lg flex items-center justify-center" style={{ background: `${BRAND.cyan}15` }}>
                     <Bot className="size-5" style={{ color: BRAND.cyan }} />
                   </div>
-                  <h3 className="text-lg font-bold text-white">MonitorUSA.ai</h3>
+                  <h3 className="text-lg font-bold text-white">MonitorUSA™.ai</h3>
                 </div>
                 {[
                   "AI agents never miss an alert",
@@ -532,10 +532,10 @@ function LandingPageView({
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <Shield className="size-5" style={{ color: BRAND.cyan }} />
-              <span className="font-bold text-white">MonitorUSA<span style={{ color: BRAND.cyan }}>.ai</span></span>
+              <span className="font-bold text-white">MonitorUSA<sup>™</sup><span style={{ color: BRAND.cyan }}>.ai</span></span>
             </div>
             <p className="text-sm text-center md:text-right" style={{ color: BRAND.grayDark }}>
-              © {new Date().getFullYear()} MonitorUSA.ai — {COMPANY.legalName}<br />
+              © {new Date().getFullYear()} MonitorUSA™.ai — {COMPANY.legalName}<br />
               {COMPANY.street}, {COMPANY.city}, {COMPANY.region} {COMPANY.postalCode}<br />
               <a href={`tel:${COMPANY.phoneTel}`} className="hover:text-white">{COMPANY.phoneDisplay}</a>
               {" · "}

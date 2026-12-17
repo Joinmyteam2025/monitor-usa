@@ -27,10 +27,10 @@ export const SEQUENCES: Record<string, SequenceStep[]> = {
       step: 1,
       channel: "email",
       delayHours: 0,
-      subject: "Welcome to MonitorUSA",
+      subject: "Welcome to MonitorUSA™",
       body: `Hi {{first_name}},
 
-Your MonitorUSA account is ready.
+Your MonitorUSA™ account is ready.
 
 Do these three things in the portal:
 1. Add a property: {{properties_url}}
@@ -49,7 +49,7 @@ Choose a plan: {{billing_url}}
       channel: "sms",
       delayHours: 1,
       subject: "",
-      body: `MonitorUSA: your account is ready. Add a property here: {{properties_url}}`,
+      body: `MonitorUSA™: your account is ready. Add a property here: {{properties_url}}`,
     },
     {
       step: 3,
@@ -77,7 +77,7 @@ Support: {{support_email}}`,
       step: 5,
       channel: "email",
       delayHours: 168,
-      subject: "Your MonitorUSA plan options",
+      subject: "Your MonitorUSA™ plan options",
       body: `Hi {{first_name}},
 
 ${planList()}
@@ -90,10 +90,10 @@ Billing: {{billing_url}}`,
       step: 1,
       channel: "email",
       delayHours: 0,
-      subject: "MonitorUSA plans",
+      subject: "MonitorUSA™ plans",
       body: `Hi {{first_name}},
 
-MonitorUSA is AI-assisted alarm monitoring from ${COMPANY.legalName}.
+MonitorUSA™ is AI-assisted alarm monitoring from ${COMPANY.legalName}.
 
 ${planList()}
 
@@ -107,7 +107,7 @@ ${COMPANY.phoneDisplay}`,
       step: 1,
       channel: "email",
       delayHours: 0,
-      subject: "Pick a MonitorUSA plan when you are ready",
+      subject: "Pick a MonitorUSA™ plan when you are ready",
       body: `Hi {{first_name}},
 
 Your account does not have an active plan yet.
@@ -125,7 +125,7 @@ Review billing: {{billing_url}}`,
       subject: "Action needed: payment update required",
       body: `Hi {{first_name}},
 
-Your latest MonitorUSA payment of {{amount}} did not process.
+Your latest MonitorUSA™ payment of {{amount}} did not process.
 
 Invoice: {{invoice_id}}
 Update payment: {{billing_url}}
@@ -145,7 +145,7 @@ Your payment of {{amount}} is still outstanding. Update it here: {{billing_url}}
       step: 3,
       channel: "email",
       delayHours: 120,
-      subject: "MonitorUSA payment still outstanding",
+      subject: "MonitorUSA™ payment still outstanding",
       body: `Hi {{first_name}},
 
 {{amount}} is still unpaid. Update payment: {{billing_url}}
@@ -155,7 +155,7 @@ Support: {{support_email}}`,
       step: 4,
       channel: "email",
       delayHours: 168,
-      subject: "Final notice: MonitorUSA payment",
+      subject: "Final notice: MonitorUSA™ payment",
       body: `Hi {{first_name}},
 
 {{amount}} is still unpaid. Your monitoring plan can be interrupted until payment is updated: {{billing_url}}
@@ -168,7 +168,7 @@ Your portal data is not deleted by this notice.`,
       step: 1,
       channel: "email",
       delayHours: 0,
-      subject: "A walkthrough of your MonitorUSA portal",
+      subject: "A walkthrough of your MonitorUSA™ portal",
       body: `Hi {{first_name}},
 
 There is no separate demo appointment on this account. Use the live portal:
@@ -185,7 +185,7 @@ Plans: {{billing_url}}`,
       step: 1,
       channel: "email",
       delayHours: 0,
-      subject: "Your MonitorUSA dashboard is still open",
+      subject: "Your MonitorUSA™ dashboard is still open",
       body: `Hi {{first_name}},
 
 You can pick up setup here: {{dashboard_url}}

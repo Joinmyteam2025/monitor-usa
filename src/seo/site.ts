@@ -30,48 +30,48 @@ const homeDescription = `AI-powered alarm monitoring that replaces traditional c
 export const PAGES = {
   home: {
     path: "/",
-    title: "MonitorUSA.ai — AI-Powered Home Security Monitoring",
+    title: "MonitorUSA™.ai — AI-Powered Home Security Monitoring",
     description: homeDescription,
   },
   offer: {
     path: "/offer",
-    title: "Offer — MonitorUSA.ai",
-    description: `Month-to-month AI alarm monitoring from MonitorUSA.ai, starting at ${STARTING_PRICE_LABEL}/mo. No countdown.`,
+    title: "Offer — MonitorUSA™.ai",
+    description: `Month-to-month AI alarm monitoring from MonitorUSA™.ai, starting at ${STARTING_PRICE_LABEL}/mo. No countdown.`,
   },
   faq: {
     path: "/faq",
-    title: "Frequently Asked Questions — MonitorUSA.ai",
+    title: "Frequently Asked Questions — MonitorUSA™.ai",
     description:
-      "Answers about the MonitorUSA portal, plans, contracts, dispatch, cameras, and how to get help.",
+      "Answers about the MonitorUSA™ portal, plans, contracts, dispatch, cameras, and how to get help.",
   },
   about: {
     path: "/about-us",
-    title: "About — MonitorUSA.ai",
+    title: "About — MonitorUSA™.ai",
     description:
       "AI-powered home security alarm monitoring platform. Smart, affordable home security with professional monitoring and instant alerts.",
   },
   contact: {
     path: "/contact",
-    title: "Contact — MonitorUSA.ai",
-    description: `Contact ${COMPANY.legalName} about MonitorUSA.ai. ${COMPANY.street}, ${COMPANY.city}, ${COMPANY.region} ${COMPANY.postalCode}. Phone ${COMPANY.phoneDisplay}. Email ${COMPANY.supportEmail}.`,
+    title: "Contact — MonitorUSA™.ai",
+    description: `Contact ${COMPANY.legalName} about MonitorUSA™.ai. ${COMPANY.street}, ${COMPANY.city}, ${COMPANY.region} ${COMPANY.postalCode}. Phone ${COMPANY.phoneDisplay}. Email ${COMPANY.supportEmail}.`,
   },
   blog: {
     path: "/blog",
-    title: "Expert Insights & Resources — MonitorUSA.ai Blog",
+    title: "Expert Insights & Resources — MonitorUSA™.ai Blog",
     description:
-      "Expert articles, guides, and insights from MonitorUSA.ai. Stay informed with the latest strategies and industry knowledge.",
+      "Expert articles, guides, and insights from MonitorUSA™.ai. Stay informed with the latest strategies and industry knowledge.",
   },
   terms: {
     path: "/terms",
-    title: "Terms of Service — MonitorUSA.ai",
+    title: "Terms of Service — MonitorUSA™.ai",
     description:
-      "Terms of Service for MonitorUSA.ai, including acceptable use, subscriptions, cancellation, and the customer portal.",
+      "Terms of Service for MonitorUSA™.ai, including acceptable use, subscriptions, cancellation, and the customer portal.",
   },
   privacy: {
     path: "/privacy",
-    title: "Privacy Policy — MonitorUSA.ai",
+    title: "Privacy Policy — MonitorUSA™.ai",
     description:
-      "How MonitorUSA.ai collects, uses, and protects personal information, and how to request access or deletion.",
+      "How MonitorUSA™.ai collects, uses, and protects personal information, and how to request access or deletion.",
   },
 } as const;
 

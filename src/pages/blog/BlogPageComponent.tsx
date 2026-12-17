@@ -26,7 +26,17 @@ function BlogNavBar({ siteName, siteUrl, accentColor, ctaUrl, ctaText }: { siteN
           <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black text-white" style={{ background: `linear-gradient(135deg, ${accentColor}, ${accentColor}cc)` }}>
             {siteName.charAt(0)}
           </div>
-          <span className="hidden sm:inline">{siteName}</span>
+          <span className="hidden sm:inline">
+            {siteName.includes("™") ? (
+              <>
+                {siteName.slice(0, siteName.indexOf("™"))}
+                <sup>™</sup>
+                {siteName.slice(siteName.indexOf("™") + 1)}
+              </>
+            ) : (
+              siteName
+            )}
+          </span>
         </a>
 
         {/* Desktop links */}

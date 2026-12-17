@@ -19,7 +19,7 @@ export default function FaqPage() {
       />
       <nav className="sticky top-0 z-50 backdrop-blur-xl border-b border-white/10" style={{ background: "rgba(10,22,40,0.92)" }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-          <Link to="/" className="font-extrabold text-lg">MonitorUSA</Link>
+          <Link to="/" className="font-extrabold text-lg">MonitorUSA<sup>™</sup></Link>
           <div className="flex items-center gap-4">
             <Link to="/blog" className="text-sm text-gray-400 hover:text-white">Blog</Link>
             <Link to="/contact" className="text-sm text-gray-400 hover:text-white">Contact</Link>
@@ -33,7 +33,7 @@ export default function FaqPage() {
             <HelpCircle className="w-3.5 h-3.5" /> FAQ
           </div>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4">Frequently Asked Questions</h1>
-          <p className="text-gray-400">Answers about the MonitorUSA portal. Email {COMPANY.supportEmail} if you need something else.</p>
+          <p className="text-gray-400">Answers about the MonitorUSA™ portal. Email {COMPANY.supportEmail} if you need something else.</p>
         </div>
         <div className="space-y-3">
           {PORTAL_FAQ.map((item) => (

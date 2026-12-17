@@ -85,7 +85,7 @@ async function get(urlPath) {
 const home = await get("/");
 check("home 200", home.status === 200, String(home.status));
 check("home h1", home.text.includes("<h1"), "missing h1");
-check("home title", home.text.includes("<title>MonitorUSA.ai — AI-Powered Home Security Monitoring</title>"), "title");
+check("home title", home.text.includes("<title>MonitorUSA™.ai — AI-Powered Home Security Monitoring</title>"), "title");
 check("home canonical", home.text.includes('rel="canonical" href="https://monitorusa.ai/"'), "canonical");
 check("home description", home.text.includes('name="description"'), "description");
 check("home og", home.text.includes('property="og:title"') && home.text.includes('property="og:description"') && home.text.includes('property="og:url" content="https://monitorusa.ai/"'), "og");
@@ -138,7 +138,7 @@ check("well-known 404", wellKnown.status === 404, String(wellKnown.status));
 
 const llms = await get("/llms.txt");
 check("llms 200", llms.status === 200 && llms.type.includes("text/plain"), `${llms.status} ${llms.type}`);
-check("llms title", llms.text.startsWith("# MonitorUSA.ai"), "start");
+check("llms title", llms.text.startsWith("# MonitorUSA™.ai"), "start");
 check("llms links", llms.text.includes("/signup") && llms.text.includes("/#pricing") && llms.text.includes("/contact") && llms.text.includes("/faq"), "links");
 
 const full = await get("/llms-full.txt");

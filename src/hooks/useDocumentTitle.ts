@@ -4,7 +4,7 @@ import { NOINDEX_ROBOTS } from "@/seo/site";
 
 /**
  * Sets the browser tab title for app pages and marks them noindex.
- * Appends " — MonitorUSA.ai" suffix automatically.
+ * Appends " — MonitorUSA™.ai" suffix automatically.
  */
 export function useDocumentTitle(title: string) {
   useEffect(() => {
@@ -12,8 +12,8 @@ export function useDocumentTitle(title: string) {
     const robots = document.querySelector('meta[name="robots"]');
     const prevRobots = robots?.getAttribute("content") ?? "";
     document.title = title
-      ? `${title} — MonitorUSA.ai`
-      : "MonitorUSA.ai — AI-Powered Home Security Monitoring";
+      ? `${title} — MonitorUSA™.ai`
+      : "MonitorUSA™.ai — AI-Powered Home Security Monitoring";
     setMeta("name", "robots", NOINDEX_ROBOTS);
     return () => {
       document.title = prev;

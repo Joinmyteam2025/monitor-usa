@@ -1,4 +1,4 @@
-# MonitorUSA.ai
+# MonitorUSA™.ai
 
 > AI-assisted alarm monitoring portal from Garner Financial Partners LLC. Month-to-month plans start at $14.99/mo.
 
@@ -55,7 +55,7 @@ No human call center delays. AI agents assess threats instantly and dispatch pol
 
 Self-monitor with AI-powered alerts & app control
 
-- MonitorUSA AI App (iOS & Android)
+- MonitorUSA™ AI App (iOS & Android)
 - Real-time push notifications
 - Camera & doorbell live feeds
 - AI motion detection & alerts
@@ -108,9 +108,9 @@ Signup links:
 
 ## FAQ
 
-### What is MonitorUSA?
+### What is MonitorUSA™?
 
-MonitorUSA is an AI-assisted alarm monitoring portal from Garner Financial Partners. You keep properties, devices, alerts, emergency contacts, and a subscription in one account.
+MonitorUSA™ is an AI-assisted alarm monitoring portal from Garner Financial Partners. You keep properties, devices, alerts, emergency contacts, and a subscription in one account.
 
 ### How do I create an account?
 

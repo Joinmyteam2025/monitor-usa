@@ -17,7 +17,7 @@ export function PublicHeader() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2 font-bold text-lg text-white hover:opacity-90 transition-opacity">
           <Shield className="size-6 text-cyan-400" />
-          <span>MonitorUSA<span className="text-cyan-400">.ai</span></span>
+          <span>MonitorUSA<sup>™</sup><span className="text-cyan-400">.ai</span></span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

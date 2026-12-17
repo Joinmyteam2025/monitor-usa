@@ -9,7 +9,7 @@ import { requireAdmin } from "./guards";
 export const EDUCATION_CALENDAR = [
   {
     week: 1,
-    subject: "Add the property on your MonitorUSA account",
+    subject: "Add the property on your MonitorUSA™ account",
     lesson: "Open Properties and save the home or building you want listed. This does not by itself connect alarm equipment.",
     cta: "Open properties",
     category: "onboarding",

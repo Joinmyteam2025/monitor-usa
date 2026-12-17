@@ -31,7 +31,7 @@ export default function ContactPage() {
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
           <Link to="/" className="font-extrabold text-lg">
-            MonitorUSA
+            MonitorUSA<sup>™</sup>
           </Link>
           <div className="flex items-center gap-4">
             <Link to="/faq" className="text-sm text-gray-400 hover:text-white">
@@ -49,7 +49,7 @@ export default function ContactPage() {
       </nav>
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
         <h1 className="text-3xl md:text-5xl font-extrabold mb-4">
-          Contact MonitorUSA
+          Contact MonitorUSA™
         </h1>
         <p className="text-gray-300 leading-relaxed mb-6">
           {COMPANY.legalName}

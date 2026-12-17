@@ -47,7 +47,7 @@ export function AdminPage() {
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         <div>
           <p className="text-cyan-400 text-xs tracking-[0.2em] uppercase">Admin</p>
-          <h1 className="text-3xl font-bold">MonitorUSA operations</h1>
+          <h1 className="text-3xl font-bold">MonitorUSA™ operations</h1>
           <p className="text-slate-400 text-sm mt-1">Signed in as {user.email}</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

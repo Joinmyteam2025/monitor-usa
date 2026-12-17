@@ -2,7 +2,7 @@ declare const process: { env: Record<string, string | undefined> };
 
 export const COMPANY = {
   legalName: "Garner Financial Partners LLC",
-  productName: "MonitorUSA.ai",
+  productName: "MonitorUSA™.ai",
   supportEmail: "support@garnerfinancialpartners.com",
   phoneDisplay: "208-254-2452",
   phoneTel: "+12082542452",

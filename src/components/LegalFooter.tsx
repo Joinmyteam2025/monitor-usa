@@ -5,7 +5,7 @@ export function LegalFooter() {
   return (
     <footer className="mt-12 pt-6 border-t border-border/20 text-center">
       <p className="text-[10px] text-muted-foreground/50 leading-relaxed max-w-xl mx-auto">
-        MonitorUSA.ai provides alarm monitoring services through licensed central
+        MonitorUSA™.ai provides alarm monitoring services through licensed central
         monitoring stations. Monitoring service requires compatible equipment and
         an active agreement. Emergency response times depend on local authorities
         and are not guaranteed.
@@ -27,7 +27,7 @@ export function LegalFooter() {
         {COMPANY.legalName} · {COMPANY.street}, {COMPANY.city}, {COMPANY.region} {COMPANY.postalCode} · {COMPANY.phoneDisplay}
       </p>
       <p className="text-[10px] text-muted-foreground/30 mt-3">
-        © {new Date().getFullYear()} MonitorUSA.ai — All rights reserved
+        © {new Date().getFullYear()} MonitorUSA™.ai — All rights reserved
       </p>
     </footer>
   );
