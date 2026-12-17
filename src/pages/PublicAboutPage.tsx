@@ -80,7 +80,7 @@ export default function AboutPage() {
         <div className="rounded-2xl border border-white/10 p-8 md:p-12 mb-16">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Founded by Zach Garner</h2>
           <p className="text-gray-300 text-lg leading-relaxed mb-4">
-            Zach Garner is an AI implementation expert, serial entrepreneur, and the visionary behind Garner Financial Partners and the entire suite of platforms including NexSuite™, GTG Freight, Solar Warranty USA™, MonitorUSA™, and Garner Health Group™.
+            Zach Garner is an AI implementation expert, serial entrepreneur, and the visionary behind Garner Financial Partners and the entire suite of platforms including NexSuite™, GTG Freight™, Solar Warranty USA™, MonitorUSA™, and Garner Health Group™.
           </p>
           <p className="text-gray-300 text-lg leading-relaxed">
             With a mission to leverage artificial intelligence for real-world business impact, Zach has built an ecosystem of platforms that serve athletes, veterans, families, businesses, and professionals across every industry.
