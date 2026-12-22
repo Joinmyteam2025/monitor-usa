@@ -21,7 +21,7 @@ export function PublicHeader() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
-          <Link to="/#pricing" className="text-sm text-slate-300 hover:text-white transition-colors">Plans</Link>
+          <Link to="/pricing" className="text-sm text-slate-300 hover:text-white transition-colors">Plans</Link>
           <Link to="/#features" className="text-sm text-slate-300 hover:text-white transition-colors">Features</Link>
           <Link to="/faq" className="text-sm text-slate-300 hover:text-white transition-colors">FAQ</Link>
           <Link to="/blog" className="text-sm text-slate-300 hover:text-white transition-colors">Blog</Link>
@@ -59,7 +59,7 @@ export function PublicHeader() {
       </div>
       {open && (
         <div className="md:hidden border-t border-white/10 px-4 py-3 flex flex-col gap-3">
-          <Link to="/#pricing" onClick={() => setOpen(false)} className="text-sm text-slate-300">Plans</Link>
+          <Link to="/pricing" onClick={() => setOpen(false)} className="text-sm text-slate-300">Plans</Link>
           <Link to="/#features" onClick={() => setOpen(false)} className="text-sm text-slate-300">Features</Link>
           <Link to="/faq" onClick={() => setOpen(false)} className="text-sm text-slate-300">FAQ</Link>
           <Link to="/blog" onClick={() => setOpen(false)} className="text-sm text-slate-300">Blog</Link>
