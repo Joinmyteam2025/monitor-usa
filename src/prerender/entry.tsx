@@ -11,6 +11,7 @@ import FaqPage from "@/pages/FaqPage";
 import { LandingPage } from "@/pages/LandingPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { OfferPage } from "@/pages/OfferPage";
+import PricingPage from "@/pages/PricingPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import PublicAboutPage from "@/pages/PublicAboutPage";
 import TermsPage from "@/pages/TermsPage";
@@ -24,6 +25,7 @@ function PrerenderRoutes() {
       <Route path="/faq" element={<FaqPage />} />
       <Route path="/about-us" element={<PublicAboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="/pricing" element={<PricingPage />} />
       <Route path="/blog" element={<BlogPage />} />
       <Route path="/blog/:slug" element={<ArticlePage />} />
       <Route path="/terms" element={<TermsPage />} />

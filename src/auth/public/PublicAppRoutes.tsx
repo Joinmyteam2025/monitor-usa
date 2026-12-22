@@ -10,6 +10,7 @@ import { ArticlePage } from "@/pages/ArticlePage";
 import FaqPage from "@/pages/FaqPage";
 import ContactPage from "@/pages/ContactPage";
 import PublicAboutPage from "@/pages/PublicAboutPage";
+import PricingPage from "@/pages/PricingPage";
 
 
 function PublicShell() {
@@ -40,6 +41,7 @@ export function PublicAppRoutes() {
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/about-us" element={<PublicAboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
         <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

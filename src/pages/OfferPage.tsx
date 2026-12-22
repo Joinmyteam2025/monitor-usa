@@ -425,7 +425,7 @@ export function OfferPage() {
               <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-3">Plans</h4>
               <ul className="space-y-2 text-sm text-white/40">
                 {PLANS.map((plan) => (
-                  <li key={plan.id}><Link to="/#pricing" className="hover:text-cyan-400 transition-colors">{plan.name} — {plan.priceLabel}/mo</Link></li>
+                  <li key={plan.id}><Link to="/pricing" className="hover:text-cyan-400 transition-colors">{plan.name} — {plan.priceLabel}/mo</Link></li>
                 ))}
               </ul>
             </div>

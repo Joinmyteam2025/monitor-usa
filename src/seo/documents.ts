@@ -91,7 +91,7 @@ function escapeXml(value: string): string {
 export function renderLlms(): string {
   const plans = PLANS.map(
     plan =>
-      `- [${plan.name}](${SITE_ORIGIN}/#pricing): ${plan.priceLabel}/mo. ${plan.description}`,
+      `- [${plan.name}](${canonicalUrl("/pricing")}): ${plan.priceLabel}/mo. ${plan.description}`,
   ).join("\n");
   return `# MonitorUSA™.ai
 
@@ -103,13 +103,13 @@ MonitorUSA™.ai is the customer portal for properties, devices, alerts, emergen
 
 ${plans}
 
-All three plans are month-to-month. Published prices are on the homepage. Signup does not describe a free trial.
+All three plans are month-to-month. Published prices are on the pricing page. Signup does not describe a free trial.
 
 ## Links
 
 - [Home](${canonicalUrl("/")}): Product overview, features, and pricing.
 - [Features](${SITE_ORIGIN}/#features): Feature cards on the homepage.
-- [Pricing](${SITE_ORIGIN}/#pricing): Smart Watch, AI Protect, and Total Command.
+- [Pricing](${canonicalUrl("/pricing")}): Smart Watch, AI Protect, and Total Command.
 - [Create an account](${SITE_ORIGIN}/signup): Name, email, phone, and password. Choose a plan, then verify email.
 - [Offer](${canonicalUrl("/offer")}): Public offer page for the plans.
 - [Contact](${canonicalUrl("/contact")}): Phone, email, address, and a message form that opens email to ${COMPANY.supportEmail}.
@@ -192,7 +192,7 @@ ${faqBlocks}
 
 - [Home](${canonicalUrl("/")})
 - [Features](${SITE_ORIGIN}/#features)
-- [Pricing](${SITE_ORIGIN}/#pricing)
+- [Pricing](${canonicalUrl("/pricing")})
 - [Create an account](${SITE_ORIGIN}/signup)
 - [Offer](${canonicalUrl(PAGES.offer.path)})
 - [Contact](${canonicalUrl(PAGES.contact.path)})

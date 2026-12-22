@@ -12,3 +12,4 @@ export { SignupPage } from "./SignupPage";
 
 export { BlogPage } from "./BlogPage";
 export { ArticlePage } from "./ArticlePage";
+export { default as PricingPage } from "./PricingPage";
