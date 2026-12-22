@@ -110,6 +110,14 @@ check(
   "autocomplete",
 );
 
+const pricing = await get("/pricing");
+check("pricing 200", pricing.status === 200, String(pricing.status));
+check("pricing h1", pricing.text.includes("<h1"), "h1");
+check("pricing canonical", pricing.text.includes('href="https://monitorusa.ai/pricing"'), "canonical");
+check("pricing prices", pricing.text.includes("$14.99") && pricing.text.includes("$24.99") && pricing.text.includes("$34.99"), "prices");
+check("pricing cta", pricing.text.includes("/signup?plan=smart_watch") && pricing.text.includes("/signup?plan=ai_protect") && pricing.text.includes("/signup?plan=total_command"), "checkout ctas");
+check("pricing index", pricing.text.includes("index, follow"), "robots");
+
 for (const route of ["/about-us", "/offer", "/blog", "/terms", "/privacy"]) {
   const page = await get(route);
   check(`${route} 200`, page.status === 200, String(page.status));
@@ -139,7 +147,7 @@ check("well-known 404", wellKnown.status === 404, String(wellKnown.status));
 const llms = await get("/llms.txt");
 check("llms 200", llms.status === 200 && llms.type.includes("text/plain"), `${llms.status} ${llms.type}`);
 check("llms title", llms.text.startsWith("# MonitorUSA™.ai"), "start");
-check("llms links", llms.text.includes("/signup") && llms.text.includes("/#pricing") && llms.text.includes("/contact") && llms.text.includes("/faq"), "links");
+check("llms links", llms.text.includes("/signup") && llms.text.includes("/pricing") && llms.text.includes("/contact") && llms.text.includes("/faq"), "links");
 
 const full = await get("/llms-full.txt");
 check("llms-full", full.status === 200 && full.text.includes("Smart Watch") && full.text.includes("$14.99") && full.text.includes("support@garnerfinancialpartners.com"), "body");
@@ -152,7 +160,7 @@ for (const bot of ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ClaudeBot
 
 const sitemap = await get("/sitemap.xml");
 check("sitemap type", sitemap.status === 200 && sitemap.type.includes("xml"), sitemap.type);
-for (const loc of ["https://monitorusa.ai/", "https://monitorusa.ai/faq", "https://monitorusa.ai/about-us", "https://monitorusa.ai/contact", "https://monitorusa.ai/blog", "https://monitorusa.ai/offer", "https://monitorusa.ai/terms", "https://monitorusa.ai/privacy"]) {
+for (const loc of ["https://monitorusa.ai/", "https://monitorusa.ai/faq", "https://monitorusa.ai/about-us", "https://monitorusa.ai/contact", "https://monitorusa.ai/blog", "https://monitorusa.ai/offer", "https://monitorusa.ai/pricing", "https://monitorusa.ai/terms", "https://monitorusa.ai/privacy"]) {
   check(`sitemap ${loc}`, sitemap.text.includes(`<loc>${loc}</loc>`) && sitemap.text.includes("<lastmod>"), loc);
 }
 check("sitemap omits login", !sitemap.text.includes("/login"), "login listed");

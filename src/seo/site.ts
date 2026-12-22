@@ -38,6 +38,11 @@ export const PAGES = {
     title: "Offer — MonitorUSA™.ai",
     description: `Month-to-month AI alarm monitoring from MonitorUSA™.ai, starting at ${STARTING_PRICE_LABEL}/mo. No countdown.`,
   },
+  pricing: {
+    path: "/pricing",
+    title: "Pricing — MonitorUSA™.ai",
+    description: `MonitorUSA™.ai month-to-month plans: Smart Watch ${PLANS[0].priceLabel}/mo, AI Protect ${PLANS[1].priceLabel}/mo, and Total Command ${PLANS[2].priceLabel}/mo.`,
+  },
   faq: {
     path: "/faq",
     title: "Frequently Asked Questions — MonitorUSA™.ai",

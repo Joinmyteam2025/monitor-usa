@@ -22,6 +22,7 @@ export function NotFoundPage() {
           <Link to="/" className="text-cyan-400 hover:text-cyan-300">Home</Link>
           <Link to="/login" className="text-cyan-400 hover:text-cyan-300">Sign in</Link>
           <Link to="/signup" className="text-cyan-400 hover:text-cyan-300">Create account</Link>
+          <Link to="/pricing" className="text-cyan-400 hover:text-cyan-300">Pricing</Link>
           <Link to="/faq" className="text-cyan-400 hover:text-cyan-300">FAQ</Link>
           <Link to="/contact" className="text-cyan-400 hover:text-cyan-300">Contact</Link>
           <Link to="/blog" className="text-cyan-400 hover:text-cyan-300">Blog</Link>

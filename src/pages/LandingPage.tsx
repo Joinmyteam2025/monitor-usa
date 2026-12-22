@@ -198,7 +198,7 @@ function LandingPageView({
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" className="text-base h-13 px-8 rounded-xl font-semibold border-white/20 text-white bg-transparent hover:bg-white/5 hover:border-white/40" asChild>
-                  <Link to="#pricing">View Plans</Link>
+                  <Link to="/pricing">View Plans</Link>
                 </Button>
               </div>
             )}

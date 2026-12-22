@@ -144,7 +144,7 @@ Garner Financial Partners LLC, 15169 N Scottsdale Rd Suite 205, Scottsdale, AZ 8
 
 - [Home](https://monitorusa.ai/)
 - [Features](https://monitorusa.ai/#features)
-- [Pricing](https://monitorusa.ai/#pricing)
+- [Pricing](https://monitorusa.ai/pricing)
 - [Create an account](https://monitorusa.ai/signup)
 - [Offer](https://monitorusa.ai/offer)
 - [Contact](https://monitorusa.ai/contact)

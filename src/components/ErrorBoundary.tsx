@@ -1,5 +1,6 @@
 import { AlertTriangle, RotateCcw } from "lucide-react";
-import { Component, type ReactNode } from "react";
+import { Component, type ErrorInfo, type ReactNode } from "react";
+import { COMPANY } from "../../convex/company";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -21,6 +22,10 @@ class ErrorBoundary extends Component<Props, State> {
     return { hasError: true, error };
   }
 
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("MonitorUSA render error", error, info.componentStack);
+  }
+
   render() {
     if (this.state.hasError) {
       return (
@@ -34,7 +39,9 @@ class ErrorBoundary extends Component<Props, State> {
             <h2 className="text-xl mb-4">An unexpected error occurred.</h2>
 
             <p className="text-sm text-muted-foreground mb-6 text-center">
-              Reload the page. If it keeps happening, email support@garnerfinancialpartners.com.
+              Reload the page. If it keeps happening, contact MonitorUSA™ at{" "}
+              {COMPANY.phoneDisplay} or {COMPANY.supportEmail}. {COMPANY.street},{" "}
+              {COMPANY.city}, {COMPANY.region} {COMPANY.postalCode}.
             </p>
 
             <button
