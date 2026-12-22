@@ -3,6 +3,8 @@ import { api } from "../../../convex/_generated/api";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { Calendar, Clock, ArrowLeft, ArrowRight, Share2, Heart, MessageCircle, ChevronUp, BookOpen, Send, User, Link2 } from "lucide-react";
+import { useBlogConvexStatus } from "@/components/BlogConvexBoundary";
+import { useBlogArticle, useBlogArticleList } from "@/hooks/useBlogArticles";
 
 // Persistent visitor ID for likes/comments
 function getVisitorId(): string {
@@ -82,8 +84,10 @@ export function ArticlePage({
   showNav = true,
 }: ArticlePageProps) {
   const { slug } = useParams<{ slug: string }>();
-  const article = useQuery(api.articles.getBySlug, { slug: slug ?? "" });
-  const articles = useQuery(api.articles.list, { limit: 4 });
+  const { convexFailed } = useBlogConvexStatus();
+  const { article, loading, source } = useBlogArticle(slug);
+  const { articles } = useBlogArticleList();
+  const liveConvex = source === "convex" && !convexFailed && Boolean(article?._id);
   const toggleLike = useMutation(api.articles.toggleLike);
   const addComment = useMutation(api.articles.addComment);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -108,7 +112,9 @@ export function ArticlePage({
   // Check if visitor has liked this article
   const hasLiked = useQuery(
     api.articles.hasLiked,
-    article?._id ? { articleId: article._id, visitorId } : "skip"
+    liveConvex && article?._id
+      ? { articleId: article._id, visitorId }
+      : "skip"
   );
 
   useEffect(() => {
@@ -173,19 +179,20 @@ export function ArticlePage({
   }, [article, siteName, siteUrl]);
 
   const handleLike = useCallback(async () => {
-    if (!article?._id) return;
+    if (!article) return;
     setLiked((prev) => !prev);
     setLikeCount((prev) => (liked ? Math.max(0, prev - 1) : prev + 1));
+    if (!liveConvex || !article._id) return;
     try {
       await toggleLike({ articleId: article._id, visitorId });
     } catch {
       setLiked((prev) => !prev);
       setLikeCount((prev) => (liked ? prev + 1 : Math.max(0, prev - 1)));
     }
-  }, [article?._id, liked, toggleLike, visitorId]);
+  }, [article, liked, liveConvex, toggleLike, visitorId]);
 
   const handleComment = useCallback(async () => {
-    if (!article?._id || !commentText.trim() || !commentName.trim()) return;
+    if (!liveConvex || !article?._id || !commentText.trim() || !commentName.trim()) return;
     setCommentSubmitting(true);
     try {
       localStorage.setItem("_comment_name", commentName.trim());
@@ -201,9 +208,9 @@ export function ArticlePage({
     } finally {
       setCommentSubmitting(false);
     }
-  }, [article?._id, commentName, commentText, addComment, visitorId]);
+  }, [article?._id, commentName, commentText, addComment, liveConvex, visitorId]);
 
-  if (article === undefined) {
+  if (loading || article === undefined) {
     return (
       <div className="min-h-screen bg-[#0A1628] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
@@ -619,7 +626,7 @@ export function ArticlePage({
             <h3 className="text-xl font-bold text-white mb-6" style={{ fontFamily: "system-ui, sans-serif" }}>Continue Reading</h3>
             <div className="grid md:grid-cols-3 gap-4">
               {relatedArticles.map((related: any) => (
-                <Link key={related._id} to={`/blog/${related.slug}`} className="group block rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/10 transition-all overflow-hidden">
+                <Link key={related.slug} to={`/blog/${related.slug}`} className="group block rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/10 transition-all overflow-hidden">
                   {related.heroImage && (
                     <div className="h-36 overflow-hidden">
                       <img src={related.heroImage} alt={related.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />

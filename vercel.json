@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/blog-content/:path*",
+      "destination": "/blog-content/:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
       "source": "/login",
       "destination": "/app.html"
     },

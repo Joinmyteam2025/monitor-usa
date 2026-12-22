@@ -121,68 +121,106 @@ try {
 
 async function loadArticles() {
   const convexUrl = process.env.VITE_CONVEX_URL;
-  if (!convexUrl) {
-    console.log("VITE_CONVEX_URL unset; blog index only, no article HTML");
-    return [];
-  }
-  try {
-    const listed = await convexQuery(convexUrl, "articles:getSitemap", {});
-    if (!Array.isArray(listed)) return [];
-    const articles = [];
-    for (const item of listed) {
-      if (!item || typeof item.slug !== "string" || item.slug.includes("..")) {
-        continue;
+  if (convexUrl) {
+    try {
+      const listed = await convexQuery(convexUrl, "articles:getSitemap", {});
+      if (Array.isArray(listed) && listed.length > 0) {
+        const articles = await loadArticlesFromConvex(convexUrl, listed);
+        if (articles.length > 0) return articles;
       }
-      const article = await convexQuery(convexUrl, "articles:getBySlug", {
-        slug: item.slug,
-      });
-      if (!article || typeof article.title !== "string") continue;
-      const description =
-        (typeof article.metaDescription === "string" &&
-          article.metaDescription) ||
-        (typeof article.excerpt === "string" && article.excerpt) ||
-        "";
-      const title =
-        (typeof article.metaTitle === "string" && article.metaTitle) ||
-        `${article.title} — MonitorUSA™.ai`;
-      const published =
-        typeof article.publishedAt === "number"
-          ? new Date(article.publishedAt).toISOString().slice(0, 10)
-          : new Date().toISOString().slice(0, 10);
-      const content =
-        typeof article.content === "string"
-          ? article.content.replace(/<script[\s\S]*?<\/script>/gi, "")
-          : "";
-      articles.push({
-        slug: item.slug,
-        lastmod: published,
-        meta: {
-          title,
-          description,
-          path: `/blog/${item.slug}`,
-          robots:
-            "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-          ogType: "article",
-          jsonLd: [
-            {
-              "@type": "BlogPosting",
-              headline: article.title,
-              description,
-              datePublished: published,
-              mainEntityOfPage: `https://monitorusa.ai/blog/${item.slug}`,
-            },
-          ],
-        },
-        body: `<article><h1>${escapeHtml(article.title)}</h1>${
-          description ? `<p>${escapeHtml(description)}</p>` : ""
-        }${content}</article>`,
-      });
+    } catch (error) {
+      console.log(
+        "article prerender Convex skipped:",
+        error instanceof Error ? error.message : error,
+      );
     }
-    return articles;
-  } catch (error) {
-    console.log("article prerender skipped:", error instanceof Error ? error.message : error);
+  } else {
+    console.log("VITE_CONVEX_URL unset; trying static blog archive");
+  }
+  return loadArticlesFromStaticArchive();
+}
+
+async function loadArticlesFromConvex(convexUrl, listed) {
+  const articles = [];
+  for (const item of listed) {
+    if (!item || typeof item.slug !== "string" || item.slug.includes("..")) {
+      continue;
+    }
+    const article = await convexQuery(convexUrl, "articles:getBySlug", {
+      slug: item.slug,
+    });
+    if (!article || typeof article.title !== "string") continue;
+    const prerendered = toPrerenderArticle(article, item.slug);
+    if (prerendered) articles.push(prerendered);
+  }
+  return articles;
+}
+
+function loadArticlesFromStaticArchive() {
+  const indexPath = path.join(publicDir, "blog-content", "index.json");
+  if (!fs.existsSync(indexPath)) {
+    console.log("static blog archive missing; blog index only, no article HTML");
     return [];
   }
+  const payload = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  const listed = Array.isArray(payload?.articles) ? payload.articles : [];
+  const articles = [];
+  for (const item of listed) {
+    if (!item || typeof item.slug !== "string" || item.slug.includes("..")) {
+      continue;
+    }
+    const postPath = path.join(publicDir, "blog-content", "posts", `${item.slug}.json`);
+    if (!fs.existsSync(postPath)) continue;
+    const article = JSON.parse(fs.readFileSync(postPath, "utf8"));
+    if (!article || typeof article.title !== "string") continue;
+    const prerendered = toPrerenderArticle(article, item.slug);
+    if (prerendered) articles.push(prerendered);
+  }
+  console.log(`loaded ${articles.length} articles from static blog archive`);
+  return articles;
+}
+
+function toPrerenderArticle(article, slug) {
+  if (!article || typeof article.title !== "string") return null;
+  const description =
+    (typeof article.metaDescription === "string" && article.metaDescription) ||
+    (typeof article.excerpt === "string" && article.excerpt) ||
+    "";
+  const title =
+    (typeof article.metaTitle === "string" && article.metaTitle) ||
+    `${article.title} — MonitorUSA™.ai`;
+  const published =
+    typeof article.publishedAt === "number"
+      ? new Date(article.publishedAt).toISOString().slice(0, 10)
+      : new Date().toISOString().slice(0, 10);
+  const content =
+    typeof article.content === "string"
+      ? article.content.replace(/<script[\s\S]*?<\/script>/gi, "")
+      : "";
+  return {
+    slug,
+    lastmod: published,
+    meta: {
+      title,
+      description,
+      path: `/blog/${slug}`,
+      robots:
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      ogType: "article",
+      jsonLd: [
+        {
+          "@type": "BlogPosting",
+          headline: article.title,
+          description,
+          datePublished: published,
+          mainEntityOfPage: `https://monitorusa.ai/blog/${slug}`,
+        },
+      ],
+    },
+    body: `<article><h1>${escapeHtml(article.title)}</h1>${
+      description ? `<p>${escapeHtml(description)}</p>` : ""
+    }${content}</article>`,
+  };
 }
 
 async function convexQuery(convexUrl, name, args) {
