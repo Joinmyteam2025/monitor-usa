@@ -1,10 +1,9 @@
-import { useQuery } from "convex/react";
-import { api } from "../../../convex/_generated/api";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, Clock, ArrowRight, Search, ArrowLeft } from "lucide-react";
 import { PageMeta } from "@/seo/PageMeta";
 import { INDEX_ROBOTS, PAGES } from "@/seo/site";
+import { useBlogArticleList } from "@/hooks/useBlogArticles";
 
 interface BlogPageProps {
   siteName: string;
@@ -79,11 +78,7 @@ export function BlogPage({
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const result = useQuery(api.articles.list, {
-    category: selectedCategory ?? undefined,
-    limit: 50,
-  });
-  const articles = result ?? [];
+  const { articles, loading } = useBlogArticleList(selectedCategory);
 
   const categories = Array.from(new Set(articles.map((a: any) => a.category).filter(Boolean)));
   const filtered = searchQuery
@@ -220,7 +215,7 @@ export function BlogPage({
         {rest.length > 0 && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {rest.map((article: any) => (
-              <Link key={article._id} to={`/blog/${article.slug}`} className="group block rounded-xl border border-white/5 hover:border-white/10 overflow-hidden transition-all hover:transform hover:translate-y-[-2px]" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01))" }}>
+              <Link key={article.slug} to={`/blog/${article.slug}`} className="group block rounded-xl border border-white/5 hover:border-white/10 overflow-hidden transition-all hover:transform hover:translate-y-[-2px]" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01))" }}>
                 {article.heroImage && (
                   <div className="h-48 overflow-hidden">
                     <img src={article.heroImage} alt={article.heroImageAlt || article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
@@ -258,7 +253,7 @@ export function BlogPage({
         )}
 
         {/* Empty state */}
-        {result === undefined ? (
+        {loading ? (
           <p className="text-center text-gray-400 py-20">Loading articles…</p>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20">
