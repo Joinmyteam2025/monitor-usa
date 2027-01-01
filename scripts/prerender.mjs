@@ -9,6 +9,7 @@ import { createServer } from "vite";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { replaceBrokenBlogImagesInHtml } from "./blog-images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -195,7 +196,9 @@ function toPrerenderArticle(article, slug) {
       : new Date().toISOString().slice(0, 10);
   const content =
     typeof article.content === "string"
-      ? article.content.replace(/<script[\s\S]*?<\/script>/gi, "")
+      ? replaceBrokenBlogImagesInHtml(
+          article.content.replace(/<script[\s\S]*?<\/script>/gi, ""),
+        )
       : "";
   return {
     slug,

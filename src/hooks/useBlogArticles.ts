@@ -1,6 +1,10 @@
 import { useQuery } from "convex/react";
 import { useEffect, useMemo, useState } from "react";
 import { useBlogConvexStatus } from "@/components/BlogConvexBoundary";
+import {
+  replaceBrokenBlogImagesInHtml,
+  replaceBrokenBlogImageUrl,
+} from "@/lib/blogImages";
 import { brandHtml, brandText } from "@/lib/brandText";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
@@ -51,11 +55,16 @@ function postUrl(slug: string) {
 }
 
 function normalizeSummary(article: BlogArticleSummary): BlogArticleSummary {
-  const heroImage = article.heroImage || article.featuredImage || "";
+  const heroImage = replaceBrokenBlogImageUrl(
+    article.heroImage || article.featuredImage || "",
+  );
   return {
     ...article,
     title: brandText(article.title),
     excerpt: brandText(article.excerpt),
+    featuredImage: article.featuredImage
+      ? replaceBrokenBlogImageUrl(article.featuredImage)
+      : article.featuredImage,
     heroImage,
     heroImageAlt: brandText(article.heroImageAlt || article.title),
     metaTitle: article.metaTitle
@@ -71,9 +80,9 @@ function normalizeSummary(article: BlogArticleSummary): BlogArticleSummary {
 function normalizeArticle(article: BlogArticle): BlogArticle {
   return {
     ...normalizeSummary(article),
-    content: brandHtml(article.content || ""),
+    content: brandHtml(replaceBrokenBlogImagesInHtml(article.content || "")),
     schemaMarkup: article.schemaMarkup
-      ? brandHtml(article.schemaMarkup)
+      ? brandHtml(replaceBrokenBlogImageUrl(article.schemaMarkup))
       : article.schemaMarkup,
     ctaText: article.ctaText ? brandText(article.ctaText) : article.ctaText,
     comments: article.comments ?? [],

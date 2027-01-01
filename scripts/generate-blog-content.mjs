@@ -7,6 +7,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  replaceBrokenBlogImageUrl,
+  replaceBrokenBlogImagesInHtml,
+} from "./blog-images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
@@ -260,7 +264,10 @@ async function loadPublishedArticles() {
 
 function toIndexEntry(article) {
   const excerpt = cleanExcerpt(article);
-  const heroImage = article.heroImage || article.featuredImage || "";
+  const featuredImage = replaceBrokenBlogImageUrl(article.featuredImage || "");
+  const heroImage = replaceBrokenBlogImageUrl(
+    article.heroImage || article.featuredImage || "",
+  );
   return {
     slug: article.slug,
     title: brandText(article.title),
@@ -270,7 +277,7 @@ function toIndexEntry(article) {
     author: article.author || "Zach Garner",
     readTime: article.readTime || 5,
     publishedAt: article.publishedAt,
-    featuredImage: article.featuredImage || "",
+    featuredImage,
     heroImage,
     heroImageAlt: brandText(article.heroImageAlt || article.title),
     metaTitle: cleanMetaTitle(article),
@@ -281,8 +288,10 @@ function toIndexEntry(article) {
 function toPost(article, indexEntry) {
   return {
     ...indexEntry,
-    content: brandHtml(article.content || ""),
-    schemaMarkup: brandText(article.schemaMarkup || ""),
+    content: brandHtml(replaceBrokenBlogImagesInHtml(article.content || "")),
+    schemaMarkup: brandText(
+      replaceBrokenBlogImageUrl(article.schemaMarkup || ""),
+    ),
     ctaUrl: article.ctaUrl || `${SITE_ORIGIN}/offer`,
     ctaText: brandText(article.ctaText || "Get Protected with MonitorUSA™.ai"),
     viewCount: article.viewCount || 0,
